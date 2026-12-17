@@ -1,0 +1,3315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BROTHERS ECO TURF | লামা, বান্দরবান — অনলাইন টার্ফ বুকিং</title>
+    <meta name="description" content="BROTHERS ECO TURF — Play For Unity, Play For Rebuild. লামা পৌরসভার দক্ষিণ পাশে, লামা, বান্দরবান। ২৪ ঘণ্টা অনলাইন টার্ফ বুকিং ও পেমেন্ট: 01615442626">
+    <meta name="theme-color" content="#15803d">
+
+    <!-- Dynamic PWA Manifest -->
+    <link id="pwa-manifest-link" rel="manifest" href="">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Poppins"', 'sans-serif'],
+                        display: ['"Poppins"', '"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        eco: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#16a34a',
+                            600: '#15803d',
+                            700: '#166534',
+                            800: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style id="dynamic-live-theme-style">
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Fixed Logo Watermark across Entire App */
+        .fixed-logo-watermark {
+            position: fixed;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(70vw, 370px);
+            opacity: 0.045;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+        }
+
+        /* Subtle Clean Turf Image Backdrop */
+        .turf-backdrop-layer {
+            position: fixed;
+            inset: 0;
+            background-image: var(--turf-bg-url);
+            background-size: cover;
+            background-position: center;
+            opacity: 0.055;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Compact Rate & Payment Strip */
+        .rate-strip-card {
+            background: linear-gradient(135deg, #fffdf6 0%, #fef3c7 100%);
+            border: 1px solid #f59e0b;
+        }
+
+        * {
+            scroll-behavior: auto;
+        }
+
+        /* Custom Clean Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+
+        /* Print Receipt Mode */
+        @media print {
+            body * { visibility: hidden; }
+            #receipt-print-area, #receipt-print-area * { visibility: visible; }
+            #receipt-print-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                border: 2px solid #16a34a !important;
+                box-shadow: none !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-red-600 selection:text-white">
+
+    <!-- Subtle Turf Image & Logo Watermark Layers -->
+    <div id="turf-backdrop" class="turf-backdrop-layer"></div>
+    <div id="global-watermark" class="fixed-logo-watermark"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[80] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-3 sm:px-0"></div>
+
+    <!-- ==================== COMPACT STICKY TOP HEADER ==================== -->
+    <header id="main-app-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-2xs">
+        <div class="h-1 w-full bg-gradient-to-r from-eco-600 via-amber-400 to-red-600"></div>
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+
+                <!-- LEFT SIDE: Brand Logo + Name, Tagline, Address (Always kept clean) -->
+                <button type="button" onclick="switchMainTab('book')" class="flex items-center gap-3 text-left cursor-pointer focus:outline-none min-w-0">
+                    <div id="header-logo-wrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white p-1 border border-amber-300 shadow-2xs flex items-center justify-center overflow-hidden shrink-0"></div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-display text-base sm:text-xl font-black text-[#dc2626] tracking-tight leading-tight whitespace-nowrap truncate">
+                                BROTHERS ECO TURF
+                            </h1>
+                            <span id="server-role-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-eco-700 border border-emerald-200 shrink-0">
+                                <span class="w-1.5 h-1.5 rounded-full bg-eco-600"></span> লাইভ সিঙ্ক
+                            </span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-bold text-slate-800 leading-snug whitespace-nowrap truncate">
+                            Play For Unity, Play For Rebuild
+                        </p>
+                        <p class="text-[11px] sm:text-xs font-medium text-slate-600 leading-snug whitespace-nowrap truncate flex items-center gap-1">
+                            <i class="fa-solid fa-location-dot text-red-600 text-[10px] shrink-0"></i>
+                            <span id="display-turf-location" class="truncate">লামা পৌরসভার দক্ষিণ পাশে, লামা, বান্দরবান</span>
+                        </p>
+                    </div>
+                </button>
+
+                <!-- RIGHT SIDE: Public Navigation + আপডেট (Super Admin) + খরচ + টার্মিনাল -->
+                <div id="header-action-controls" class="flex flex-wrap items-center justify-start lg:justify-end gap-1.5 shrink-0">
+                    <button id="nav-tab-book" onclick="switchMainTab('book')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer">
+                        বুকিং
+                    </button>
+                    <button id="nav-tab-my-bookings" onclick="switchMainTab('my-bookings')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+                        আমার বুকিং
+                    </button>
+                    <button id="nav-tab-gallery" onclick="switchMainTab('gallery')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer flex items-center gap-1">
+                        <i class="fa-regular fa-images text-eco-700"></i>
+                        <span>গ্যালারি</span>
+                    </button>
+                    <button id="btn-share-links" onclick="openShareModal()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-share-nodes text-amber-600"></i>
+                        <span>লিংক ও শেয়ার</span>
+                    </button>
+
+                    <!-- 1. আপডেট (Super Admin Only Master Server) -->
+                    <button id="nav-tab-update" onclick="handleAdminUpdateNavClick()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs">
+                        <i id="header-admin-lock-icon" class="fa-solid fa-shield-halved text-amber-200"></i>
+                        <span id="header-admin-label">আপডেট</span>
+                    </button>
+
+                    <!-- 2. খরচ (Expenses & Summary next to আপডেট) -->
+                    <button id="nav-tab-expenses" onclick="switchMainTab('expenses')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-receipt text-rose-600"></i>
+                        <span>খরচ</span>
+                        <span id="header-exp-pill" class="px-1.5 py-0.2 rounded-md bg-rose-600 text-white text-[10px] font-bold">৳০</span>
+                    </button>
+
+                    <!-- 3. টার্মিনাল (Shareholder Terminal Access #1, #2, #3...) -->
+                    <button id="nav-tab-terminal" onclick="handleTerminalNavClick()" class="px-3 py-1.5 rounded-xl bg-eco-600 hover:bg-eco-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs">
+                        <i id="header-term-icon" class="fa-solid fa-desktop text-emerald-100"></i>
+                        <span id="header-term-label">টার্মিনাল</span>
+                    </button>
+                </div>
+
+                <!-- Standalone Update Mode Header Badge (Shown when inside 'আপডেট' workspace) -->
+                <div id="update-workspace-header-actions" class="hidden items-center gap-2 shrink-0">
+                    <span class="px-3 py-1 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+                        <i class="fa-solid fa-server mr-1"></i> আপডেট ও মাস্টার সার্ভার
+                    </span>
+                    <button type="button" onclick="logoutPartnerSession()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                        বুকিং ভিউতে ফিরুন
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
+
+        <!-- ==================== TAB 1: BOOKING VIEW (#book-now) ==================== -->
+        <section id="view-book" class="space-y-4">
+
+            <!-- COMPACT RATE & PAYMENT SUMMARY STRIP -->
+            <div class="rate-strip-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+                    <span class="px-3 py-1 rounded-xl bg-white border border-amber-300 font-bold text-slate-900">
+                        ☀️ দিন: <strong id="cover-day-rate" class="text-eco-700">৳ ১,০০০/ঘণ্টা</strong>
+                    </span>
+                    <span class="px-3 py-1 rounded-xl bg-white border border-amber-300 font-bold text-slate-900">
+                        🌙 রাত: <strong id="cover-night-rate" class="text-red-600">৳ ১,২০০/ঘণ্টা</strong>
+                    </span>
+                </div>
+
+                <button type="button" onclick="copyHotlineNumber()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">
+                    <span class="text-amber-300">বিকাশ / নগদ / WhatsApp:</span>
+                    <span id="cover-hotline-num" class="font-display tracking-wide">01615442626</span>
+                    <i class="fa-regular fa-copy text-[11px] text-amber-300"></i>
+                </button>
+            </div>
+
+            <!-- STEP 1: DAY OR NIGHT CHOICE & 24-HOUR SLOTS -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-black flex items-center justify-center shrink-0">১</span>
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">দিন বা রাতের সময় স্লট বাছাই করুন</h2>
+                            <p id="slot-helper-caption" class="text-xs text-slate-500">আগে তারিখ ও দিন/রাতের স্লট নির্বাচন করুন; বুক হয়ে যাওয়া স্লট হাইড/অকার্যকর থাকবে।</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input type="date" id="booking-date-picker" onchange="selectBookingDate(this.value)"
+                            class="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none">
+                        <span id="active-date-pill" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- 7-Day Date Strip -->
+                <div id="upcoming-dates-strip" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
+
+                <!-- Day vs Night Toggle Buttons -->
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" id="btn-choose-day" onclick="togglePublicShiftAccordion('day')"
+                        class="p-3 rounded-xl border-2 border-amber-400 bg-amber-50/70 hover:bg-amber-100/70 flex items-center justify-between gap-2 text-left cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-lg bg-amber-400/30 text-amber-900 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-sun"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">☀️ দিনের বুকিং</div>
+                                <div id="acc-label-day-rate" class="text-[11px] font-bold text-amber-800">৳ ১,০০০ / ঘণ্টা</div>
+                            </div>
+                        </div>
+                        <span id="day-free-count" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-eco-700 border border-amber-200">১২টি খালি</span>
+                    </button>
+
+                    <button type="button" id="btn-choose-night" onclick="togglePublicShiftAccordion('night')"
+                        class="p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50/60 flex items-center justify-between gap-2 text-left cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-moon"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">🌙 রাতের বুকিং</div>
+                                <div id="acc-label-night-rate" class="text-[11px] font-bold text-red-600">৳ ১,২০০ / ঘণ্টা</div>
+                            </div>
+                        </div>
+                        <span id="night-free-count" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-eco-700 border border-slate-200">১২টি খালি</span>
+                    </button>
+                </div>
+
+                <!-- Day Slots Panel -->
+                <div id="body-shift-day" class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/30">
+                    <div class="flex items-center justify-between mb-2.5 text-xs">
+                        <span class="font-bold text-amber-900">দিনের সময়সূচি (সকাল ৬:০০ – সন্ধ্যা ৬:০০)</span>
+                        <span class="text-slate-500">এক বা একাধিক স্লট চাপুন</span>
+                    </div>
+                    <div id="grid-slots-day" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- Night Slots Panel -->
+                <div id="body-shift-night" class="hidden p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/30">
+                    <div class="flex items-center justify-between mb-2.5 text-xs">
+                        <span class="font-bold text-indigo-950">রাতের সময়সূচি / ফ্লাডলাইট (সন্ধ্যা ৬:০০ – সকাল ৬:০০)</span>
+                        <span class="text-slate-500">এক বা একাধিক স্লট চাপুন</span>
+                    </div>
+                    <div id="grid-slots-night" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- STEP 2: CLIENT DETAILS & STRICT VALIDATION SUBMIT GATE -->
+            <div id="top-booking-box" class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-red-600 text-white text-xs font-black flex items-center justify-center shrink-0">২</span>
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">আপনার তথ্য পূরণ করুন</h2>
+                            <p class="text-xs text-slate-500">স্লট, নাম ও সঠিক ১১ সংখ্যার মোবাইল নম্বর পূরণ হলেই বুকিং বাটন সক্রিয় হবে।</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block">নির্বাচিত সময়</span>
+                            <span id="top-selected-hours" class="text-xs sm:text-sm font-bold text-slate-900">০ ঘণ্টা</span>
+                        </div>
+                        <div class="h-6 w-px bg-slate-200"></div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block">সর্বমোট বিল</span>
+                            <span id="top-selected-total" class="text-sm sm:text-base font-black text-eco-600">৳ ০</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Slots Pill Strip -->
+                <div id="selected-slots-strip" class="hidden flex-wrap items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl text-xs">
+                    <span class="font-bold text-eco-700 mr-1">বাছাইকৃত স্লট:</span>
+                    <div id="selected-slots-pills" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <form id="public-booking-form" onsubmit="submitPublicBooking(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+                    <div class="lg:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">আপনার নাম <span class="text-red-600">*</span></label>
+                        <input type="text" id="cust-name" oninput="updateBookingValidationGate()" required placeholder="আপনার পূর্ণ নাম"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-eco-600 focus:bg-white">
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর (১১ ডিজিট) <span class="text-red-600">*</span></label>
+                        <input type="tel" id="cust-phone" oninput="updateBookingValidationGate()" required placeholder="01XXXXXXXXX"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-eco-600 focus:bg-white">
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">পেমেন্ট মাধ্যম</label>
+                        <select id="cust-pay-method" onchange="handlePayMethodChange(); updateBookingValidationGate();"
+                            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-eco-600 focus:bg-white">
+                            <option value="বিকাশ">বিকাশ (01615442626)</option>
+                            <option value="নগদ">নগদ (01615442626)</option>
+                            <option value="মাঠে ক্যাশ">মাঠে সরাসরি ক্যাশ</option>
+                        </select>
+                    </div>
+
+                    <div id="cust-trx-box" class="lg:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">TrxID (ঐচ্ছিক)</label>
+                        <input type="text" id="cust-trx" placeholder="ট্রানজেকশন আইডি"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-eco-600 focus:bg-white">
+                    </div>
+
+                    <div id="booking-submit-gate" class="hidden lg:col-span-12 pt-1">
+                        <button type="submit" id="btn-confirm-booking"
+                            class="w-full py-3 px-5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>বুকিং নিশ্চিত করুন</span>
+                        </button>
+                    </div>
+
+                    <div id="booking-incomplete-hint" class="lg:col-span-12 text-xs text-slate-500 flex items-center gap-2 pt-0.5">
+                        <i class="fa-solid fa-circle-info text-amber-600"></i>
+                        <span id="booking-missing-checklist">বুকিং বাটন চালু করতে: সময় স্লট, নাম ও ১১ সংখ্যার মোবাইল নম্বর পূরণ করুন।</span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- DYNAMIC CUSTOM PUBLIC OPTIONS / ANNOUNCEMENTS -->
+            <div id="public-custom-sections-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        </section>
+
+        <!-- ==================== TAB 2: MY BOOKINGS & DIGITAL RECEIPTS ==================== -->
+        <section id="view-my-bookings" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">আমার বুকিং ও রিসিট</h2>
+                    <p class="text-xs text-slate-500">মোবাইল নম্বর বা বুকিং আইডি দিয়ে আপনার রিসিট দেখুন ও প্রিন্ট করুন।</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="my-booking-search" oninput="renderMyBookingsList()" placeholder="মোবাইল বা আইডি..."
+                        class="px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-eco-600">
+                    <button onclick="switchMainTab('book')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shrink-0 cursor-pointer">
+                        + নতুন বুকিং
+                    </button>
+                </div>
+            </div>
+            <div id="my-bookings-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== TAB 3: PHOTO GALLERY ==================== -->
+        <section id="view-gallery" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">BROTHERS ECO TURF গ্যালারি</h2>
+                    <p class="text-xs text-slate-500">মাঠের পরিবেশ, টুর্নামেন্ট ও রাতের ফ্লাডলাইট খেলার মুহূর্তসমূহ।</p>
+                </div>
+                <select id="gallery-cat-filter" onchange="renderPublicGallery()" class="px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800">
+                    <option value="all">সব ছবি</option>
+                    <option value="মাঠের পরিবেশ">মাঠের পরিবেশ</option>
+                    <option value="নাইট ফ্লাডলাইট">নাইট ফ্লাডলাইট</option>
+                    <option value="টুর্নামেন্ট">টুর্নামেন্ট</option>
+                </select>
+            </div>
+            <div id="public-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== TAB 4: EXPENSES & FULL SUMMARY (TOP HEADER 'খরচ') ==================== -->
+        <section id="view-expenses" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-base font-bold shrink-0">
+                        <i class="fa-solid fa-receipt"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">খরচের বিবরণী ও সম্পূর্ণ সামারি</h2>
+                        <p class="text-xs text-slate-500">যাতায়াত, নাস্তা, বিদ্যুৎ ও মাঠের সকল খরচ এবং শেয়ারহোল্ডার অনুযায়ী সামারি</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="exp-view-today-pill" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">আজকের খরচ: ৳ ০</span>
+                    <span id="exp-view-total-pill" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">সর্বমোট খরচ: ৳ ০</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] text-slate-500 block">আজকের খরচ</span>
+                    <span id="exp-kpi-today" class="text-lg font-black text-rose-600">৳ ০</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] text-slate-500 block">সর্বমোট খরচ</span>
+                    <span id="exp-kpi-all" class="text-lg font-black text-slate-900">৳ ০</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] text-slate-500 block">মোট আয় (বুকিং)</span>
+                    <span id="exp-kpi-income" class="text-lg font-black text-eco-700">৳ ০</span>
+                </div>
+                <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-300">
+                    <span class="text-[11px] font-bold text-amber-800 block">নিট ব্যালেন্স</span>
+                    <span id="exp-kpi-net" class="text-lg font-black text-amber-700">৳ ০</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <form onsubmit="submitLowerShareholderExpense(event)" class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <h3 class="font-bold text-slate-900">নতুন খরচ যুক্ত করুন</h3>
+                        <span id="lower-exp-partner-chip" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-eco-700">শেয়ারহোল্ডার</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">শেয়ারহোল্ডার / অ্যাডমিন নির্বাচন</label>
+                        <select id="lower-exp-partner-select" onchange="previewLowerExpensePartner()"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900"></select>
+                    </div>
+
+                    <div id="lower-exp-partner-preview" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <img id="lower-exp-p-photo" src="" alt="Partner" class="w-11 h-11 rounded-xl object-cover border border-slate-300 bg-white shrink-0">
+                        <div class="min-w-0">
+                            <div id="lower-exp-p-no" class="text-[10px] font-bold text-amber-700">শেয়ারহোল্ডার নং #১</div>
+                            <div id="lower-exp-p-name" class="text-xs sm:text-sm font-bold text-slate-900 truncate">সুপার অ্যাডমিন</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">খরচের ধরন</label>
+                            <select id="lower-exp-category" onchange="syncLowerExpenseNotePlaceholder()"
+                                class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900">
+                                <option value="যাতায়াত খরচ">যাতায়াত খরচ</option>
+                                <option value="নাস্তা খরচ">নাস্তা খরচ</option>
+                                <option value="বিদ্যুৎ ও জেনারেটর">বিদ্যুৎ ও জেনারেটর</option>
+                                <option value="মাঠ পরিচ্ছন্নতা ও পানি">মাঠ পরিচ্ছন্নতা ও পানি</option>
+                                <option value="রক্ষণাবেক্ষণ">রক্ষণাবেক্ষণ</option>
+                                <option value="অন্যান্য খরচ">অন্যান্য খরচ</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">তারিখ</label>
+                            <input type="date" id="lower-exp-date" required
+                                class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">টাকার পরিমাণ (৳) *</label>
+                            <input type="number" id="lower-exp-amount" required min="1" placeholder="যেমন: ৩৫০"
+                                class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">বিস্তারিত নোট</label>
+                            <input type="text" id="lower-exp-note" placeholder="যেমন: লামা যাতায়াত ভাড়া"
+                                class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900">
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                        + খরচ সামারিতে যোগ করুন
+                    </button>
+                </form>
+
+                <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm">সকল খরচের পূর্ণ তালিকা</h3>
+                            <p class="text-[11px] text-slate-500">সকল শেয়ারহোল্ডার ও অ্যাডমিন এখান থেকে প্রতিটি খরচের বিবরণ দেখতে পারবেন।</p>
+                        </div>
+                        <input type="date" id="exp-filter-date" onchange="renderLowerExpensesFeed()"
+                            class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700">
+                    </div>
+
+                    <div id="lower-expenses-feed" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: SHAREHOLDER TERMINAL PANEL ('টার্মিনাল #১, #২...') ==================== -->
+        <section id="view-terminal" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border-2 border-eco-600 shadow-2xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img id="term-logged-avatar" src="" alt="Terminal User" class="w-12 h-12 rounded-xl object-cover border border-eco-500 bg-slate-100 shrink-0">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="term-number-badge" class="px-2.5 py-0.5 rounded-lg bg-eco-600 text-white text-xs font-black">টার্মিনাল #১</span>
+                            <h2 id="term-logged-name" class="text-base sm:text-lg font-bold text-slate-900">শেয়ারহোল্ডার টার্মিনাল</h2>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5">মূল সার্ভারের সাথে সংযুক্ত • অনলাইন বুকিং লাইভ দেখুন এবং ফোন কল বুকিং নিন (আপডেট প্যানেল সীমাবদ্ধ)।</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openOfflineBookingModal()" class="px-3.5 py-2 rounded-xl bg-eco-600 hover:bg-eco-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-phone-volume"></i> ফোন / অফলাইন বুকিং
+                    </button>
+                    <button onclick="logoutTerminalSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-600 text-slate-700 hover:text-white border border-slate-300 text-xs font-bold cursor-pointer">
+                        টার্মিনাল লগআউট
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] text-slate-500 block">আজকের মোট বুকিং</span>
+                    <span id="term-kpi-count" class="text-lg font-black text-slate-900">০ টি</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] text-slate-500 block">আজকের বুকিং আয়</span>
+                    <span id="term-kpi-inc" class="text-lg font-black text-eco-700">৳ ০</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] text-slate-500 block">আজকের খরচ</span>
+                    <span id="term-kpi-exp" class="text-lg font-black text-rose-600">৳ ০</span>
+                </div>
+                <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-300">
+                    <span class="text-[11px] font-bold text-amber-800 block">প্রতি শেয়ার লভ্যাংশ (÷১৪)</span>
+                    <span id="term-kpi-share" class="text-lg font-black text-amber-700">৳ ০</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">লাইভ বুকিং তালিকা (অনলাইন ও সকল টার্মিনাল)</h3>
+                        <p class="text-[11px] text-slate-500">অনলাইনে বা যেকোনো টার্মিনালে বুকিং হলে সাথে সাথে এখানে দেখা যাবে।</p>
+                    </div>
+                    <input type="text" id="term-search-input" oninput="renderTerminalBookingsTable()" placeholder="নাম, ফোন বা আইডি..."
+                        class="px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                                <th class="py-3 px-4">আইডি</th>
+                                <th class="py-3 px-4">গ্রাহক</th>
+                                <th class="py-3 px-4">তারিখ ও সময়</th>
+                                <th class="py-3 px-4">সোর্স / টার্মিনাল</th>
+                                <th class="py-3 px-4">বিল</th>
+                                <th class="py-3 px-4">অবস্থা</th>
+                            </tr>
+                        </thead>
+                        <tbody id="term-bookings-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: SUPER ADMIN STANDALONE 'আপডেট' PAGE ==================== -->
+        <section id="view-management" class="hidden space-y-4">
+
+            <!-- Master Server Top Bar inside Standalone Update Page -->
+            <div class="bg-white rounded-2xl border-2 border-red-600 shadow-2xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img id="logged-partner-avatar" src="" alt="Super Admin" class="w-12 h-12 rounded-xl object-cover border border-red-300 bg-slate-100 shrink-0">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-red-600 text-white text-[11px] font-black">মূল সার্ভার (MASTER)</span>
+                            <h2 id="logged-partner-title" class="text-base sm:text-lg font-bold text-slate-900">সুপার অ্যাডমিন আপডেট প্যানেল</h2>
+                        </div>
+                        <p class="text-xs text-slate-500">একটি অপশনে ক্লিক করলে ঠিক নিচে শুধু সেই সেকশনটি খুলবে (কোনো ডাবলিং বা বাইরের জট নেই)।</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openOfflineBookingModal()" class="px-3.5 py-2 rounded-xl bg-eco-600 hover:bg-eco-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i> অফলাইন বুকিং
+                    </button>
+                    <button onclick="logoutPartnerSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-600 text-slate-700 hover:text-white border border-slate-300 text-xs font-bold cursor-pointer">
+                        লগআউট
+                    </button>
+                </div>
+            </div>
+
+            <!-- SINGLE CLEAN ROW OF COMPACT TABS (ZERO DUPLICATE ACCORDIONS BELOW) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+                <button onclick="openExclusiveMgmtModule('summary')" id="pill-mgmt-summary" class="p-2.5 rounded-xl border text-xs font-bold text-center bg-slate-900 text-white border-slate-900 cursor-pointer">
+                    📊 আয়-ব্যয় সামারি
+                </button>
+                <button onclick="openExclusiveMgmtModule('bookings')" id="pill-mgmt-bookings" class="p-2.5 rounded-xl border text-xs font-bold text-center bg-white text-slate-700 border-slate-200 hover:border-slate-400 cursor-pointer">
+                    📅 লাইভ বুকিং
+                </button>
+                <button onclick="openExclusiveMgmtModule('terminals')" id="pill-mgmt-terminals" class="p-2.5 rounded-xl border text-xs font-bold text-center bg-white text-eco-800 border-emerald-300 hover:bg-emerald-50 cursor-pointer">
+                    🖥️ টার্মিনাল ও WhatsApp
+                </button>
+                <button onclick="openExclusiveMgmtModule('history')" id="pill-mgmt-history" class="p-2.5 rounded-xl border text-xs font-bold text-center bg-white text-slate-700 border-slate-200 hover:border-slate-400 cursor-pointer">
+                    🗂️ পূর্বের রেকর্ড
+                </button>
+                <button onclick="openExclusiveMgmtModule('partners')" id="pill-mgmt-partners" class="p-2.5 rounded-xl border text-xs font-bold text-center bg-white text-slate-700 border-slate-200 hover:border-slate-400 cursor-pointer">
+                    👥 ১৪ পার্টনার বায়োডাটা
+                </button>
+                <button onclick="openExclusiveMgmtModule('gallery')" id="pill-mgmt-gallery" class="p-2.5 rounded-xl border text-xs font-bold text-center bg-white text-slate-700 border-slate-200 hover:border-slate-400 cursor-pointer">
+                    🖼️ গ্যালারি
+                </button>
+                <button onclick="openExclusiveMgmtModule('editor')" id="pill-mgmt-editor" class="p-2.5 rounded-xl border text-xs font-bold text-center bg-white text-amber-800 border-amber-300 hover:bg-amber-50 cursor-pointer">
+                    ⚙️ সহজ এডিটিং
+                </button>
+                <button onclick="openExclusiveMgmtModule('devhub')" id="pill-mgmt-devhub" class="p-2.5 rounded-xl border text-xs font-bold text-center bg-white text-indigo-800 border-indigo-300 hover:bg-indigo-50 cursor-pointer">
+                    💾 ব্যাকআপ ও রিস্টোর
+                </button>
+            </div>
+
+            <!-- SINGLE ACTIVE CONTENT STAGE (ONLY ONE PANEL DISPLAYED AT A TIME) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+
+                <!-- PANEL 1: SUMMARY -->
+                <div id="panel-mgmt-summary" class="p-4 sm:p-6 space-y-5">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                            <span class="text-xs text-slate-600">আজকের মোট আয়</span>
+                            <div id="kpi-today-inc" class="text-xl sm:text-2xl font-black text-eco-700 mt-1">৳ ০</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+                            <span class="text-xs text-slate-600">আজকের মোট খরচ</span>
+                            <div id="kpi-today-exp" class="text-xl sm:text-2xl font-black text-rose-600 mt-1">৳ ০</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs text-slate-600">আজকের নিট ব্যালেন্স</span>
+                            <div id="kpi-today-net" class="text-xl sm:text-2xl font-black text-slate-900 mt-1">৳ ০</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-300">
+                            <span class="text-xs font-bold text-amber-800">মোট নিট লাভ (÷ ১৪ ভাগ)</span>
+                            <div id="kpi-per-share" class="text-xl sm:text-2xl font-black text-amber-700 mt-1">৳ ০</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <form onsubmit="addDailyExpense(event)" class="lg:col-span-5 bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <h4 class="font-bold text-slate-900">আজকের খরচ যুক্ত করুন</h4>
+                            <select onchange="if(this.value) document.getElementById('exp-item-name').value = this.value"
+                                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-800">
+                                <option value="">-- খরচের খাত বাছাই করুন --</option>
+                                <option value="যাতায়াত খরচ">যাতায়াত খরচ</option>
+                                <option value="নাস্তা খরচ">নাস্তা খরচ</option>
+                                <option value="জেনারেটর তেল">জেনারেটর তেল</option>
+                                <option value="বিদ্যুৎ বিল">বিদ্যুৎ বিল</option>
+                                <option value="পানি ও মাঠ রক্ষণাবেক্ষণ">পানি ও মাঠ রক্ষণাবেক্ষণ</option>
+                            </select>
+                            <input type="text" id="exp-item-name" required placeholder="খরচের বিবরণ লিখুন"
+                                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-900">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <input type="number" id="exp-item-amount" required min="1" placeholder="টাকা (৳)"
+                                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-900">
+                                <input type="date" id="exp-item-date" required
+                                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-900">
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold cursor-pointer">
+                                + খরচ সংরক্ষণ করুন
+                            </button>
+                        </form>
+
+                        <div class="lg:col-span-7 bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-slate-900 text-sm">আজকের খরচের তালিকা</h4>
+                                <span id="today-exp-badge" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">০টি খরচ</span>
+                            </div>
+                            <div id="today-expenses-container" class="space-y-2 max-h-56 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: LIVE BOOKINGS -->
+                <div id="panel-mgmt-bookings" class="hidden">
+                    <div class="p-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border-b border-slate-200">
+                        <select id="live-status-filter" onchange="renderLiveBookingsAdminTable()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold">
+                            <option value="all">সকল বুকিং</option>
+                            <option value="confirmed">নিশ্চিতকৃত</option>
+                            <option value="pending">যাচাই অপেক্ষমাণ</option>
+                        </select>
+                        <input type="text" id="live-search-input" oninput="renderLiveBookingsAdminTable()" placeholder="নাম, ফোন বা আইডি..."
+                            class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                                    <th class="py-3 px-4">আইডি</th>
+                                    <th class="py-3 px-4">গ্রাহক</th>
+                                    <th class="py-3 px-4">তারিখ ও সময়</th>
+                                    <th class="py-3 px-4">সোর্স / টার্মিনাল</th>
+                                    <th class="py-3 px-4">বিল</th>
+                                    <th class="py-3 px-4">অবস্থা</th>
+                                    <th class="py-3 px-4 text-right">পদক্ষেপ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="live-bookings-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: TERMINAL ACCESS CONTROL + WHATSAPP LINK SHARE -->
+                <div id="panel-mgmt-terminals" class="hidden p-4 sm:p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/80 border border-emerald-200 p-4 rounded-2xl">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-server text-eco-700"></i> মূল সার্ভার ও শেয়ারহোল্ডার টার্মিনাল অ্যাক্সেস
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-0.5">শেয়ারহোল্ডারের নাম, পিন ও WhatsApp নম্বর সেট করে এক ক্লিকে WhatsApp-এ টার্মিনাল লিংক ও পিন পাঠান। (শেয়ারহোল্ডাররা আপডেট প্যানেল ছাড়া অনুমোদিত সুবিধা পাবেন)</p>
+                        </div>
+                        <button type="button" onclick="addNewTerminalSlot()" class="px-3.5 py-2 rounded-xl bg-eco-600 hover:bg-eco-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                            + নতুন টার্মিনাল বাড়ান
+                        </button>
+                    </div>
+
+                    <div id="terminals-control-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- PANEL 4: DATE-WISE ARCHIVE -->
+                <div id="panel-mgmt-history" class="hidden p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <span class="text-xs sm:text-sm font-bold text-slate-800">তারিখ নির্বাচন করুন:</span>
+                        <input type="date" id="archive-date-input" onchange="renderArchiveByDate()"
+                            class="px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-900">
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[11px] text-slate-500 block">মোট বুকিং</span>
+                            <span id="arc-count" class="text-base sm:text-lg font-black text-slate-900">০ টি</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <span class="text-[11px] text-slate-600 block">ঐ দিনের আয়</span>
+                            <span id="arc-income" class="text-base sm:text-lg font-black text-eco-700">৳ ০</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                            <span class="text-[11px] text-slate-600 block">ঐ দিনের খরচ</span>
+                            <span id="arc-expense" class="text-base sm:text-lg font-black text-rose-600">৳ ০</span>
+                        </div>
+                    </div>
+                    <div id="arc-bookings-box" class="space-y-2"></div>
+                    <div id="arc-expenses-box" class="space-y-2"></div>
+                </div>
+
+                <!-- PANEL 5: ALL 14 PARTNERS FULL BIODATA (ADMIN + 13 SHAREHOLDERS) -->
+                <div id="panel-mgmt-partners" class="hidden p-4 sm:p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-purple-50/70 border border-purple-200 p-4 rounded-2xl">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">১৪ জন পার্টনার ও শেয়ারহোল্ডারের পূর্ণাঙ্গ বায়োডাটা</h3>
+                            <p class="text-xs text-slate-600">সুপার অ্যাডমিনসহ সকল ১৩ জন শেয়ারহোল্ডারের নাম, ফোন/WhatsApp নম্বর, ঠিকানা, নমিনি ও ছবি এখান থেকে সেট ও সেভ করুন।</p>
+                        </div>
+                        <button type="button" onclick="saveAll14PartnersBiodata()" class="px-4 py-2 rounded-xl bg-eco-600 hover:bg-eco-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i> ১৪ জনের বায়োডাটা সেভ করুন
+                        </button>
+                    </div>
+
+                    <div id="partners-directory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                </div>
+
+                <!-- PANEL 6: GALLERY UPLOAD -->
+                <div id="panel-mgmt-gallery" class="hidden p-4 sm:p-6">
+                    <form onsubmit="uploadNewGalleryImage(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end text-xs sm:text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">ছবির শিরোনাম</label>
+                            <input type="text" id="gal-inp-title" required placeholder="যেমন: রাতের ম্যাচ" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">ক্যাটাগরি</label>
+                            <select id="gal-inp-cat" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl">
+                                <option value="মাঠের পরিবেশ">মাঠের পরিবেশ</option>
+                                <option value="নাইট ফ্লাডলাইট">নাইট ফ্লাডলাইট</option>
+                                <option value="টুর্নামেন্ট">টুর্নামেন্ট</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">ছবি নির্বাচন</label>
+                            <input type="file" id="gal-inp-file" accept="image/*" required class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-900 file:text-white">
+                        </div>
+                        <button type="submit" class="py-2.5 px-4 rounded-xl bg-eco-600 hover:bg-eco-700 text-white font-bold cursor-pointer">
+                            গ্যালারিতে যোগ করুন
+                        </button>
+                    </form>
+                </div>
+
+                <!-- PANEL 7: SUPER ADMIN EASY EDITOR & SOCIAL LINKS -->
+                <div id="panel-mgmt-editor" class="hidden p-4 sm:p-6 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <form onsubmit="saveAdminCoreSettings(event)" class="lg:col-span-6 bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <h4 class="font-bold text-slate-900">ভাড়া, ঠিকানা, সোশ্যাল লিংক ও পিন</h4>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">দিনের ভাড়া (৳)</label>
+                                    <input type="number" id="adm-inp-day" required class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">রাতের ভাড়া (৳)</label>
+                                    <input type="number" id="adm-inp-night" required class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">ঠিকানা</label>
+                                <input type="text" id="adm-inp-loc" required class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl">
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200 space-y-2">
+                                <span class="text-xs font-bold text-slate-800 block">সোশ্যাল লিংক (দিলে নিচে আইকন দেখাবে)</span>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-brands fa-facebook text-blue-600 text-base w-5"></i>
+                                    <input type="url" id="adm-inp-fb" placeholder="Facebook লিংক" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-brands fa-instagram text-pink-600 text-base w-5"></i>
+                                    <input type="url" id="adm-inp-ig" placeholder="Instagram লিংক" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-emerald-600 text-base w-5"></i>
+                                    <input type="text" id="adm-inp-wa" placeholder="WhatsApp নম্বর বা লিংক" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-200">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">নতুন অ্যাডমিন পিন</label>
+                                    <input type="password" id="adm-inp-pin1" placeholder="ঐচ্ছিক" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">ডিফল্ট টার্মিনাল পিন</label>
+                                    <input type="password" id="adm-inp-pin2" placeholder="ঐচ্ছিক" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">নতুন লোগো আপলোড</label>
+                                <input type="file" accept="image/*" onchange="handleLogoOnlyUpload(event)" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-900 file:text-white">
+                            </div>
+
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold cursor-pointer">
+                                পরিবর্তন সংরক্ষণ করুন
+                            </button>
+                        </form>
+
+                        <div class="lg:col-span-6 space-y-5">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                                <h4 class="font-bold text-slate-900">নতুন কাস্টম অপশন / নোটিশ তৈরি</h4>
+                                <form onsubmit="createCustomPublicSection(event)" class="space-y-2.5">
+                                    <input type="text" id="cust-sec-title" required placeholder="অপশনের শিরোনাম"
+                                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl">
+                                    <textarea id="cust-sec-body" rows="2" required placeholder="বিস্তারিত তথ্য..."
+                                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl"></textarea>
+                                    <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                                        + অপশন যুক্ত করুন
+                                    </button>
+                                </form>
+                                <div id="admin-custom-sections-list" class="space-y-1.5 pt-2"></div>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-bold text-slate-900 text-sm">১৪ জন পার্টনারের নাম (দ্রুত আপডেট)</h4>
+                                    <button type="button" onclick="saveBulkPartnerNames()" class="px-3 py-1 rounded-lg bg-eco-600 text-white text-xs font-bold cursor-pointer">সব নাম সেভ</button>
+                                </div>
+                                <div id="bulk-partner-names-box" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 8: SAFE DRIVE/FOLDER BACKUP & NON-DESTRUCTIVE MERGE RESTORE -->
+                <div id="panel-mgmt-devhub" class="hidden p-4 sm:p-6 space-y-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-6 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                </span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">পছন্দমতো ড্রাইভ / ফোল্ডারে ব্যাকআপ সেভ</h4>
+                                    <p class="text-[11px] text-slate-500">ফাইল সেভ করার সময় ফোল্ডার/ড্রাইভ নির্বাচনের অনুমতি বা শেয়ার মেনু খুলবে; না হলে ফোনের Downloads ফোল্ডারে `.json` সেভ হবে।</p>
+                                </div>
+                            </div>
+
+                            <ul class="text-xs text-slate-600 space-y-1 bg-white p-3 rounded-xl border border-slate-200">
+                                <li>✓ সকল অনলাইন ও টার্মিনাল বুকিং রেকর্ড</li>
+                                <li>✓ সকল খরচের হিসাব, ১৪ পার্টনার বায়োডাটা ও নমিনি</li>
+                                <li>✓ টার্মিনাল অ্যাক্সেস লিস্ট ও কাস্টম সেটিংস</li>
+                            </ul>
+
+                            <button type="button" onclick="downloadFullDataBackup()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-cloud-arrow-down"></i> ফোল্ডার / ড্রাইভ বেছে ব্যাকআপ সেভ করুন (JSON)
+                            </button>
+                            <div id="backup-save-status" class="text-xs text-eco-700 font-bold"></div>
+                        </div>
+
+                        <div class="lg:col-span-6 bg-emerald-50/50 p-5 rounded-2xl border border-emerald-200 space-y-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-eco-600 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-check"></i>
+                                </span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">নিরাপদ মার্জ রিস্টোর (Zero Data Loss)</h4>
+                                    <p class="text-[11px] text-slate-600">আপডেটের পর ব্যাকআপ রিস্টোর করলে বিদ্যমান অনলাইন বুকিং ও টার্মিনাল অ্যাক্সেস মুছে যাবে না।</p>
+                                </div>
+                            </div>
+
+                            <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-emerald-200 space-y-1">
+                                <p class="font-bold text-eco-800">সুরক্ষা গ্যারান্টি:</p>
+                                <p>রিস্টোর করার সময় চলমান অনলাইন বুকিং, টার্মিনাল পারমিশন এবং পার্টনার ডেটা ওভাররাইট না হয়ে নিরাপদে মার্জ (Merge) হবে—কোনো ডেটা হারাবে না।</p>
+                            </div>
+
+                            <label class="w-full py-3 rounded-xl bg-eco-600 hover:bg-eco-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-upload"></i> ব্যাকআপ ফাইল নির্বাচন করে রিস্টোর করুন
+                                <input type="file" accept=".json" onchange="restoreDataFromBackup(event)" class="hidden">
+                            </label>
+                            <div id="backup-restore-status" class="text-xs text-eco-700 font-bold"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== COMPACT DEVELOPER FOOTER ==================== -->
+    <footer id="main-app-footer" class="relative z-10 bg-white border-t border-slate-200 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-600">
+            <div class="text-center sm:text-left">
+                <span>© ২০২৬ <strong class="text-slate-900 font-bold">BROTHERS ECO TURF</strong> • লামা পৌরসভার দক্ষিণ পাশে, লামা, বান্দরবান</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] text-slate-700">
+                    <span class="text-slate-500">ডেভেলপার:</span>
+                    <strong class="text-slate-900 font-bold">আব্দুর রহিম</strong>
+                    <span class="text-slate-300">|</span>
+                    <a href="tel:01613284662" class="font-display font-bold text-eco-700 hover:underline">০১৬১৩-২৮৪৬৬২</a>
+                </div>
+                <div id="footer-social-icons" class="flex items-center gap-1.5"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: WATERMARKED DIGITAL RECEIPT ==================== -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4">
+        <div id="receipt-print-area" class="relative bg-white text-slate-900 rounded-2xl max-w-md w-full overflow-hidden shadow-xl border-2 border-eco-600">
+            <div id="receipt-watermark-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07] p-10"></div>
+
+            <div class="relative z-10 rate-strip-card p-4 flex items-center justify-between border-b border-amber-400">
+                <div class="flex items-center gap-3">
+                    <div id="receipt-logo-box" class="w-11 h-11 rounded-xl bg-white p-1 border border-amber-400 flex items-center justify-center shrink-0"></div>
+                    <div>
+                        <h3 class="font-display font-black text-base text-[#dc2626] leading-none">BROTHERS ECO TURF</h3>
+                        <p class="text-[10px] font-bold text-slate-800 mt-0.5">Play For Unity, Play For Rebuild</p>
+                    </div>
+                </div>
+                <button onclick="closeReceiptModal()" class="no-print w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center text-slate-800 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="relative z-10 p-5 space-y-3 text-sm">
+                <div class="flex items-center justify-between bg-emerald-50 border border-dashed border-eco-600 px-3.5 py-2 rounded-xl">
+                    <div>
+                        <span class="text-[11px] text-slate-500 block">বুকিং আইডি</span>
+                        <span id="rec-code" class="font-display font-extrabold text-lg text-eco-700">#BET-0000</span>
+                    </div>
+                    <span id="rec-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-eco-600 text-white">নিশ্চিতকৃত</span>
+                </div>
+
+                <div class="space-y-1.5 text-xs sm:text-sm">
+                    <div class="flex justify-between"><span class="text-slate-500">নাম:</span><span id="rec-cust-name" class="font-bold text-slate-900">-</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">মোবাইল:</span><span id="rec-cust-phone" class="font-bold text-slate-900">-</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">তারিখ:</span><span id="rec-play-date" class="font-bold text-slate-900">-</span></div>
+                    <div class="flex justify-between items-start gap-2"><span class="text-slate-500 shrink-0">সময়:</span><span id="rec-play-slots" class="font-bold text-slate-900 text-right">-</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">পেমেন্ট:</span><span id="rec-pay-type" class="font-semibold text-slate-800">-</span></div>
+                    <div class="flex justify-between" id="rec-trx-row"><span class="text-slate-500">TrxID:</span><span id="rec-trx-val" class="font-mono font-bold text-slate-800">-</span></div>
+                </div>
+
+                <div class="pt-2.5 border-t border-slate-200 flex justify-between items-center">
+                    <span class="font-bold text-slate-800">সর্বমোট বিল:</span>
+                    <span id="rec-grand-total" class="text-xl font-black text-eco-700">৳ ০</span>
+                </div>
+
+                <p class="text-[11px] text-center text-slate-500">লামা পৌরসভার দক্ষিণ পাশে, লামা, বান্দরবান • <strong>01615442626</strong></p>
+
+                <div class="no-print grid grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="window.print()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-print"></i> প্রিন্ট / PDF
+                    </button>
+                    <a id="rec-wa-share" href="#" target="_blank" class="py-2.5 px-3 rounded-xl bg-eco-600 hover:bg-eco-700 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2A: SUPER ADMIN LOGIN ('আপডেট') ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4">
+        <div class="bg-white rounded-2xl border-2 border-red-600 max-w-md w-full p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-3">
+                    <div id="login-modal-logo" class="w-10 h-10 rounded-xl bg-white border border-amber-300 p-0.5 flex items-center justify-center"></div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">মূল সার্ভার / আপডেট প্রবেশ</h3>
+                        <p class="text-[11px] text-red-600 font-semibold">শুধুমাত্র সুপার অ্যাডমিনের জন্য সংরক্ষিত</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">অ্যাডমিন পিন</label>
+                    <input type="password" id="admin-login-pin" required autocomplete="off" placeholder="অ্যাডমিন পিন লিখুন"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm cursor-pointer">
+                    আপডেট প্যানেলে প্রবেশ করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2B: TERMINAL LOGIN ('টার্মিনাল #১, #২...') ==================== -->
+    <div id="terminal-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4">
+        <div class="bg-white rounded-2xl border-2 border-eco-600 max-w-md w-full p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-eco-600 text-white flex items-center justify-center text-base">
+                        <i class="fa-solid fa-desktop"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">টার্মিনাল অ্যাক্সেস প্রবেশ</h3>
+                        <p class="text-[11px] text-slate-500">অনুমোদিত শেয়ারহোল্ডার টার্মিনাল (#১, #২, #৩...)</p>
+                    </div>
+                </div>
+                <button onclick="closeTerminalLoginModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitTerminalLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">টার্মিনাল নির্বাচন করুন</label>
+                    <select id="terminal-login-select" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">টার্মিনাল পিন</label>
+                    <input type="password" id="terminal-login-pin" required autocomplete="off" placeholder="টার্মিনাল পিন লিখুন"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-eco-600 hover:bg-eco-700 text-white font-bold text-sm cursor-pointer">
+                    টার্মিনাল চালু করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: OFFLINE MANUAL BOOKING ==================== -->
+    <div id="offline-booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">ফোন কল / অফলাইন বুকিং এন্ট্রি</h3>
+                    <p id="offline-creator-label" class="text-[11px] text-eco-700 font-semibold"></p>
+                </div>
+                <button onclick="closeOfflineBookingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitOfflineBooking(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">তারিখ</label>
+                    <input type="date" id="off-date" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">সময় স্লট (২৪ ঘণ্টা)</label>
+                    <select id="off-slot" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">গ্রাহকের নাম</label>
+                    <input type="text" id="off-name" required placeholder="নাম" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর</label>
+                    <input type="tel" id="off-phone" required placeholder="01XXXXXXXXX" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-eco-600 hover:bg-eco-700 text-white font-bold cursor-pointer">
+                    সংরক্ষণ করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: CUSTOMER BOOKING LINK & TERMINAL SHARE ==================== -->
+    <div id="share-install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-link text-eco-600"></i> বুকিং লিংক ও টার্মিনাল শেয়ার
+                </h3>
+                <button onclick="closeShareModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-600">
+                <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                    <p class="font-bold text-slate-900 text-sm">১. কাস্টমার বুকিং লিংক (শুধু বুকিংয়ের জন্য):</p>
+                    <p class="text-[11px] text-slate-600">ফেসবুক পেজ বা কাস্টমারকে দিলে অ্যাপ ইনস্টল ছাড়াই সরাসরি ব্রাউজ করে বুকিং দিতে পারবেন।</p>
+                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-300">
+                        <input type="text" id="app-share-url" readonly class="w-full bg-transparent text-xs font-semibold text-slate-800 focus:outline-none">
+                        <button onclick="copyShareUrl()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold shrink-0 cursor-pointer">কপি</button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <p class="font-bold text-slate-900 text-sm">২. টার্মিনাল লিংক (শেয়ারহোল্ডারদের জন্য):</p>
+                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-300">
+                        <input type="text" id="terminal-share-url" readonly class="w-full bg-transparent text-xs font-semibold text-slate-800 focus:outline-none">
+                        <button onclick="copyTerminalShareUrl()" class="px-3 py-1.5 rounded-lg bg-eco-600 text-white text-xs font-bold shrink-0 cursor-pointer">কপি</button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-300 space-y-1.5">
+                    <p class="font-bold text-amber-900 text-xs">গুরুত্বপূর্ণ তথ্য (ফেসবুক ও WhatsApp লিংক):</p>
+                    <p class="text-[11px] text-amber-950">ফাইলটি কোনো ওয়েব লিংকে (<code class="font-mono">https://...</code>) পাবলিশ করা থাকলে ফেসবুক বা WhatsApp-এ শেয়ার করলে সবার ফোনে সরাসরি ওপেন হবে। ফোনের <code class="font-mono">content://</code> ফাইল লিংক অন্য ফোনে কাজ করে না।</p>
+                    <button id="pwa-install-btn" onclick="runNativePWAInstall()" class="hidden mt-1 w-full py-2.5 rounded-xl bg-eco-600 text-white font-bold text-xs cursor-pointer">
+                        হোমস্ক্রিনে অ্যাপ আইকন যুক্ত করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 5: LIGHTBOX ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4">
+        <div onclick="event.stopPropagation()" class="max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-xl">
+            <img id="lb-img" src="" alt="Gallery" class="w-full max-h-[75vh] object-contain bg-black">
+            <div class="p-4 flex items-center justify-between">
+                <div>
+                    <h4 id="lb-title" class="font-bold text-slate-900 text-sm"></h4>
+                    <p id="lb-cat" class="text-xs text-eco-700"></p>
+                </div>
+                <button onclick="closeLightbox()" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT & REAL-TIME MASTER/TERMINAL ENGINE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- 1. EXACT BROTHERS ECO TURF EMBLEM SVG ---
+        const ORIGINAL_TURF_LOGO_SVG = `
+            <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <defs>
+                    <linearGradient id="ecoBGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#84cc16"/>
+                        <stop offset="50%" stop-color="#16a34a"/>
+                        <stop offset="100%" stop-color="#065f46"/>
+                    </linearGradient>
+                    <linearGradient id="ecoBDark" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#052e16"/>
+                        <stop offset="100%" stop-color="#15803d"/>
+                    </linearGradient>
+                </defs>
+                <path d="M128 32 H242 C292 32 320 58 320 98 C320 128 300 148 272 158 C308 168 330 194 330 230 C330 278 290 306 230 306 H125 L142 256 H226 C256 256 274 242 274 220 C274 198 256 185 224 185 H168 L180 145 H228 C252 145 268 132 268 112 C268 92 252 80 225 80 H148 Z" fill="url(#ecoBGrad)"/>
+                <path d="M132 82 H174 L148 178 H106 Z" fill="url(#ecoBDark)"/>
+                <circle cx="215" cy="112" r="28" fill="#ffffff" stroke="#15803d" stroke-width="3.5"/>
+                <polygon points="215,98 227,107 222,121 208,121 203,107" fill="#15803d"/>
+                <path d="M215 84 L215 98 M241 102 L227 107 M232 133 L222 121 M198 133 L208 121 M189 102 L203 107" stroke="#15803d" stroke-width="3"/>
+                <path d="M84 220 C142 162 212 144 282 132 C226 158 164 186 106 248 Z" fill="#65a30d"/>
+                <path d="M124 298 C132 248 152 214 180 190 C164 224 156 258 158 298 Z" fill="#16a34a"/>
+                <path d="M168 298 C178 240 204 202 238 176 C216 214 206 254 206 298 Z" fill="#065f46"/>
+                <path d="M214 298 C226 248 250 214 282 194 C262 228 252 260 250 298 Z" fill="#22c55e"/>
+                <text x="210" y="346" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="900" font-size="38" fill="#111827" letter-spacing="2">BROTHERS</text>
+                <path d="M142 332 C142 323 151 320 155 327 C155 335 147 339 142 332 Z" fill="#16a34a"/>
+                <line x1="56" y1="370" x2="106" y2="370" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+                <text x="210" y="378" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="25" fill="#16a34a" letter-spacing="3">ECO TURF</text>
+                <line x1="314" y1="370" x2="364" y2="370" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+                <text x="210" y="402" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#1f2937" letter-spacing="0.6">Play For Unity, Play For Rebuild</text>
+            </svg>
+        `;
+
+        const DEFAULT_PARTNER_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                <rect width="100" height="100" fill="#e2e8f0"/>
+                <circle cx="50" cy="38" r="18" fill="#64748b"/>
+                <path d="M20 88 C20 68 80 68 80 88" fill="#64748b"/>
+            </svg>
+        `);
+
+        const CLEAN_ARENA_GALLERY_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520">
+                <rect width="1200" height="240" fill="#fef3c7"/>
+                <path d="M0 180 Q220 110 460 160 T900 140 T1200 170 L1200 260 L0 260 Z" fill="#14532d"/>
+                <polygon points="40,350 240,275 960,275 1160,350 1200,520 0,520" fill="#15803d"/>
+                <line x1="120" y1="365" x2="1080" y2="365" stroke="#ffffff" stroke-width="3"/>
+                <ellipse cx="600" cy="365" rx="95" ry="26" fill="none" stroke="#ffffff" stroke-width="3"/>
+            </svg>
+        `);
+
+        // --- 2. 24-HOUR TIME SLOTS ---
+        const SLOTS_24H = [
+            { id: '06-07', label: 'সকাল ৬:০০ - ৭:০০', isNight: false },
+            { id: '07-08', label: 'সকাল ৭:০০ - ৮:০০', isNight: false },
+            { id: '08-09', label: 'সকাল ৮:০০ - ৯:০০', isNight: false },
+            { id: '09-10', label: 'সকাল ৯:০০ - ১০:০০', isNight: false },
+            { id: '10-11', label: 'সকাল ১০:০০ - ১১:০০', isNight: false },
+            { id: '11-12', label: 'সকাল ১১:০০ - ১২:০০', isNight: false },
+            { id: '12-13', label: 'দুপুর ১২:০০ - ১:০০', isNight: false },
+            { id: '13-14', label: 'দুপুর ১:০০ - ২:০০', isNight: false },
+            { id: '14-15', label: 'দুপুর ২:০০ - ৩:০০', isNight: false },
+            { id: '15-16', label: 'বিকাল ৩:০০ - ৪:০০', isNight: false },
+            { id: '16-17', label: 'বিকাল ৪:০০ - ৫:০০', isNight: false },
+            { id: '17-18', label: 'বিকাল ৫:০০ - ৬:০০', isNight: false },
+
+            { id: '18-19', label: 'সন্ধ্যা ৬:০০ - ৭:০০', isNight: true },
+            { id: '19-20', label: 'সন্ধ্যা ৭:০০ - ৮:০০', isNight: true },
+            { id: '20-21', label: 'রাত ৮:০০ - ৯:০০', isNight: true },
+            { id: '21-22', label: 'রাত ৯:০০ - ১০:০০', isNight: true },
+            { id: '22-23', label: 'রাত ১০:০০ - ১১:০০', isNight: true },
+            { id: '23-24', label: 'রাত ১১:০০ - ১২:০০', isNight: true },
+            { id: '00-01', label: 'রাত ১২:০০ - ১:০০', isNight: true },
+            { id: '01-02', label: 'রাত ১:০০ - ২:০০', isNight: true },
+            { id: '02-03', label: 'রাত ২:০০ - ৩:০০', isNight: true },
+            { id: '03-04', label: 'রাত ৩:০০ - ৪:০০', isNight: true },
+            { id: '04-05', label: 'ভোর ৪:০০ - ৫:০০', isNight: true },
+            { id: '05-06', label: 'ভোর ৫:০০ - ৬:০০', isNight: true }
+        ];
+
+        function createDefault14Partners() {
+            return Array.from({ length: 14 }, (_, idx) => ({
+                id: `partner-${idx + 1}`,
+                slotNo: idx + 1,
+                role: idx === 0 ? 'super_admin' : 'shareholder',
+                name: idx === 0 ? 'সুপার অ্যাডমিন (পার্টনার ১)' : `শেয়ারহোল্ডার ${idx + 1}`,
+                phone: '',
+                address: 'লামা, বান্দরবান',
+                nomineeName: '',
+                nomineeRelation: '',
+                photoUrl: ''
+            }));
+        }
+
+        function createDefaultTerminals() {
+            return Array.from({ length: 13 }, (_, idx) => {
+                const partnerIdx = idx + 1;
+                const tNo = idx + 1;
+                return {
+                    id: `term-${tNo}`,
+                    terminalNo: tNo,
+                    name: `টার্মিনাল #${tNo}`,
+                    partnerId: `partner-${partnerIdx + 1}`,
+                    pin: String(1100 + tNo * 11),
+                    active: tNo <= 3
+                };
+            });
+        }
+
+        const BN_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+        const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+        const BN_NUM = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+
+        const LOCAL_STORAGE_KEY = 'brothers_eco_turf_master_v5';
+
+        // Detect Customer-Only Link Mode via ?mode=customer or #customer-book
+        function detectCustomerLinkMode() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('mode') === 'customer' || window.location.hash.includes('customer-book');
+        }
+
+        let state = {
+            user: null,
+            isCustomerOnlyMode: detectCustomerLinkMode(),
+            isInsideStandaloneUpdate: false,
+            loggedAdminId: null,
+            loggedTerminalId: null,
+            selectedDate: '',
+            selectedSlots: [],
+            settings: {
+                dayRate: 1000,
+                nightRate: 1200,
+                location: 'লামা পৌরসভার দক্ষিণ পাশে, লামা, বান্দরবান',
+                hotline: '01615442626',
+                adminPin: '1234',
+                shareholderPin: '1111',
+                customLogoUrl: '',
+                turfBackdropUrl: '',
+                socialLinks: {
+                    facebook: '',
+                    instagram: '',
+                    whatsapp: '01615442626'
+                },
+                customCssOverride: ''
+            },
+            partners: createDefault14Partners(),
+            terminals: createDefaultTerminals(),
+            customSections: [],
+            bookings: [],
+            expenses: [],
+            gallery: []
+        };
+
+        function loadLocalSnapshot() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+                if (Array.isArray(parsed.partners) && parsed.partners.length === 14) state.partners = parsed.partners;
+                if (Array.isArray(parsed.terminals) && parsed.terminals.length) state.terminals = parsed.terminals;
+                if (Array.isArray(parsed.customSections)) state.customSections = parsed.customSections;
+                if (Array.isArray(parsed.bookings)) state.bookings = parsed.bookings;
+                if (Array.isArray(parsed.expenses)) state.expenses = parsed.expenses;
+                if (Array.isArray(parsed.gallery) && parsed.gallery.length) state.gallery = parsed.gallery;
+            } catch (e) {
+                console.warn('Local cache load skipped:', e);
+            }
+        }
+
+        function saveLocalSnapshot() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+                    settings: state.settings,
+                    partners: state.partners,
+                    terminals: state.terminals,
+                    customSections: state.customSections,
+                    bookings: state.bookings,
+                    expenses: state.expenses,
+                    gallery: state.gallery
+                }));
+            } catch (e) {
+                console.warn('Local cache save warning:', e);
+            }
+        }
+
+        // --- 3. FIREBASE REAL-TIME CLOUD SYNC ---
+        let db = null;
+        let auth = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'brothers-eco-turf-lama-v5';
+
+        async function initCloudEngine() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (u) => {
+                        state.user = u;
+                        if (u) subscribeRealtimeCollections();
+                    });
+                }
+            } catch (err) {
+                console.error("Cloud sync error:", err);
+            }
+        }
+
+        function subscribeRealtimeCollections() {
+            if (!db || !state.user) return;
+
+            onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'turf_master', 'state'), (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data();
+                    if (d.settings) state.settings = { ...state.settings, ...d.settings };
+                    if (Array.isArray(d.partners) && d.partners.length === 14) state.partners = d.partners;
+                    if (Array.isArray(d.terminals) && d.terminals.length) state.terminals = d.terminals;
+                    if (Array.isArray(d.customSections)) state.customSections = d.customSections;
+                    saveLocalSnapshot();
+                    applyAllBrandingAndSocials();
+                    renderPublicCustomSections();
+                    renderTerminalsControlGrid();
+                    syncSessionHeaderUI();
+                }
+            });
+
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'turf_bookings'), (snap) => {
+                const arr = [];
+                snap.forEach(d => arr.push({ docId: d.id, ...d.data() }));
+                state.bookings = arr;
+                saveLocalSnapshot();
+                renderSlots24H();
+                renderMyBookingsList();
+                renderLiveBookingsAdminTable();
+                renderTerminalBookingsTable();
+                renderArchiveByDate();
+                renderFinancialSummary();
+            });
+
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'turf_expenses'), (snap) => {
+                const arr = [];
+                snap.forEach(d => arr.push({ docId: d.id, ...d.data() }));
+                state.expenses = arr;
+                saveLocalSnapshot();
+                renderFinancialSummary();
+                renderTodayExpensesBox();
+                renderLowerExpensesFeed();
+                renderArchiveByDate();
+            });
+
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'turf_gallery'), (snap) => {
+                const arr = [];
+                snap.forEach(d => arr.push({ docId: d.id, ...d.data() }));
+                state.gallery = arr.length ? arr : getDefaultGalleryList();
+                saveLocalSnapshot();
+                renderPublicGallery();
+            });
+        }
+
+        async function persistMasterState() {
+            saveLocalSnapshot();
+            if (!db || !state.user) return;
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'turf_master', 'state'), {
+                settings: state.settings,
+                partners: state.partners,
+                terminals: state.terminals,
+                customSections: state.customSections
+            }, { merge: true });
+        }
+
+        function getDefaultGalleryList() {
+            return [{
+                docId: 'default-arena',
+                title: 'BROTHERS ECO TURF — লামা মেইন গ্রাউন্ড',
+                category: 'মাঠের পরিবেশ',
+                imageUrl: CLEAN_ARENA_GALLERY_SVG,
+                date: '১৬ ডিসেম্বর, ২০২৬'
+            }];
+        }
+
+        // --- 4. HELPERS ---
+        function toBn(n) { return String(n).replace(/\d/g, d => BN_NUM[d]); }
+        function formatTk(val) { return '৳ ' + toBn(Number(val || 0).toLocaleString('en-IN')); }
+        function todayISO() { return new Date().toISOString().split('T')[0]; }
+
+        function formatDateBn(iso) {
+            if (!iso) return '-';
+            const p = iso.split('-');
+            if (p.length !== 3) return iso;
+            const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+            return `${toBn(d.getDate())} ${BN_MONTHS[d.getMonth()]}, ${BN_DAYS[d.getDay()]}`;
+        }
+
+        function getNextDates(days = 7) {
+            const list = [];
+            const base = new Date();
+            for (let i = 0; i < days; i++) {
+                const d = new Date(base);
+                d.setDate(base.getDate() + i);
+                const iso = d.toISOString().split('T')[0];
+                const label = i === 0 ? 'আজ' : (i === 1 ? 'আগামীকাল' : BN_DAYS[d.getDay()]);
+                list.push({ iso, label, dayNum: toBn(d.getDate()), month: BN_MONTHS[d.getMonth()] });
+            }
+            return list;
+        }
+
+        window.showToast = function(msg, type = 'success') {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const ring = type === 'error' ? 'border-rose-500' : (type === 'warn' ? 'border-amber-500' : 'border-eco-600');
+            const ic = type === 'error' ? 'fa-circle-exclamation text-rose-600' : (type === 'warn' ? 'fa-triangle-exclamation text-amber-600' : 'fa-circle-check text-eco-600');
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-white border-l-4 ${ring} text-slate-900 text-xs sm:text-sm font-bold shadow-lg border border-slate-200`;
+            el.innerHTML = `<i class="fa-solid ${ic} text-base"></i><span>${msg}</span>`;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2800);
+        };
+
+        window.copyHotlineNumber = function() {
+            const num = state.settings.hotline || '01615442626';
+            const tmp = document.createElement('input');
+            tmp.value = num;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            showToast(`নম্বর ${num} কপি হয়েছে!`);
+        };
+
+        // --- 5. CUSTOMER MODE VISIBILITY ENFORCER ---
+        function applyCustomerModeRestrictions() {
+            if (!state.isCustomerOnlyMode) return;
+
+            // Hide admin/expense/terminal/share buttons from customer link view
+            ['nav-tab-my-bookings', 'nav-tab-gallery', 'btn-share-links', 'nav-tab-update', 'nav-tab-expenses', 'nav-tab-terminal']
+                .forEach(id => document.getElementById(id)?.classList.add('hidden'));
+
+            // Keep only booking tab active and clean
+            ['my-bookings', 'gallery', 'expenses', 'terminal', 'management'].forEach(t => {
+                document.getElementById(`view-${t}`)?.classList.add('hidden');
+            });
+            document.getElementById('view-book')?.classList.remove('hidden');
+            document.getElementById('nav-tab-book')?.classList.remove('hidden');
+        }
+
+        // --- 6. BRANDING, SOCIALS & BOOKING ---
+        function applyAllBrandingAndSocials() {
+            const logoMarkup = state.settings.customLogoUrl
+                ? `<img src="${state.settings.customLogoUrl}" class="w-full h-full object-contain">`
+                : ORIGINAL_TURF_LOGO_SVG;
+
+            document.getElementById('header-logo-wrap').innerHTML = logoMarkup;
+            document.getElementById('global-watermark').innerHTML = logoMarkup;
+            document.getElementById('receipt-watermark-overlay').innerHTML = logoMarkup;
+            document.getElementById('receipt-logo-box').innerHTML = logoMarkup;
+            document.getElementById('login-modal-logo').innerHTML = logoMarkup;
+
+            const bgUrl = state.settings.turfBackdropUrl || CLEAN_ARENA_GALLERY_SVG;
+            document.getElementById('turf-backdrop').style.setProperty('--turf-bg-url', `url("${bgUrl}")`);
+
+            document.getElementById('display-turf-location').textContent = state.settings.location;
+            document.getElementById('cover-day-rate').textContent = `৳ ${toBn(state.settings.dayRate)}/ঘণ্টা`;
+            document.getElementById('cover-night-rate').textContent = `৳ ${toBn(state.settings.nightRate)}/ঘণ্টা`;
+            document.getElementById('acc-label-day-rate').textContent = `৳ ${toBn(state.settings.dayRate)} / ঘণ্টা`;
+            document.getElementById('acc-label-night-rate').textContent = `৳ ${toBn(state.settings.nightRate)} / ঘণ্টা`;
+            document.getElementById('cover-hotline-num').textContent = state.settings.hotline;
+
+            const soc = state.settings.socialLinks || {};
+            const socialBox = document.getElementById('footer-social-icons');
+            let iconsHtml = '';
+            if (soc.facebook && soc.facebook.trim()) {
+                iconsHtml += `<a href="${soc.facebook.trim()}" target="_blank" title="Facebook" class="w-7 h-7 rounded-full bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white border border-blue-200 flex items-center justify-center"><i class="fa-brands fa-facebook-f text-xs"></i></a>`;
+            }
+            if (soc.instagram && soc.instagram.trim()) {
+                iconsHtml += `<a href="${soc.instagram.trim()}" target="_blank" title="Instagram" class="w-7 h-7 rounded-full bg-pink-50 hover:bg-pink-600 text-pink-600 hover:text-white border border-pink-200 flex items-center justify-center"><i class="fa-brands fa-instagram text-xs"></i></a>`;
+            }
+            if (soc.whatsapp && soc.whatsapp.trim()) {
+                const rawWa = soc.whatsapp.trim();
+                const waHref = rawWa.startsWith('http') ? rawWa : `https://wa.me/88${rawWa.replace(/^88/, '')}`;
+                iconsHtml += `<a href="${waHref}" target="_blank" title="WhatsApp" class="w-7 h-7 rounded-full bg-emerald-50 hover:bg-eco-600 text-eco-700 hover:text-white border border-emerald-200 flex items-center justify-center"><i class="fa-brands fa-whatsapp text-xs"></i></a>`;
+            }
+            socialBox.innerHTML = iconsHtml;
+
+            const dInp = document.getElementById('adm-inp-day');
+            if (dInp) {
+                dInp.value = state.settings.dayRate;
+                document.getElementById('adm-inp-night').value = state.settings.nightRate;
+                document.getElementById('adm-inp-loc').value = state.settings.location;
+                document.getElementById('adm-inp-fb').value = soc.facebook || '';
+                document.getElementById('adm-inp-ig').value = soc.instagram || '';
+                document.getElementById('adm-inp-wa').value = soc.whatsapp || '';
+            }
+        }
+
+        window.togglePublicShiftAccordion = function(targetShift) {
+            const otherShift = targetShift === 'day' ? 'night' : 'day';
+            const targetBody = document.getElementById(`body-shift-${targetShift}`);
+            const otherBody = document.getElementById(`body-shift-${otherShift}`);
+            const dayBtn = document.getElementById('btn-choose-day');
+            const nightBtn = document.getElementById('btn-choose-night');
+
+            const isHidden = targetBody.classList.contains('hidden');
+            otherBody.classList.add('hidden');
+            targetBody.classList.toggle('hidden', !isHidden);
+
+            const dayOpen = !document.getElementById('body-shift-day').classList.contains('hidden');
+            const nightOpen = !document.getElementById('body-shift-night').classList.contains('hidden');
+
+            dayBtn.className = dayOpen
+                ? 'p-3 rounded-xl border-2 border-amber-500 bg-amber-100/80 flex items-center justify-between gap-2 text-left cursor-pointer'
+                : 'p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-amber-50/50 flex items-center justify-between gap-2 text-left cursor-pointer';
+
+            nightBtn.className = nightOpen
+                ? 'p-3 rounded-xl border-2 border-indigo-500 bg-indigo-100/70 flex items-center justify-between gap-2 text-left cursor-pointer'
+                : 'p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50/50 flex items-center justify-between gap-2 text-left cursor-pointer';
+        };
+
+        function renderDateSelectorStrip() {
+            const dates = getNextDates(7);
+            if (!state.selectedDate) state.selectedDate = dates[0].iso;
+
+            document.getElementById('booking-date-picker').value = state.selectedDate;
+            document.getElementById('active-date-pill').textContent = formatDateBn(state.selectedDate);
+
+            document.getElementById('upcoming-dates-strip').innerHTML = dates.map(d => {
+                const active = d.iso === state.selectedDate;
+                return `
+                    <button type="button" onclick="selectBookingDate('${d.iso}')"
+                        class="p-2 rounded-xl border text-center flex flex-col items-center justify-center cursor-pointer ${active
+                            ? 'bg-slate-900 border-slate-900 text-white'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400'}">
+                        <span class="text-[10px] ${active ? 'text-amber-300 font-bold' : 'text-slate-500'}">${d.label}</span>
+                        <span class="text-base font-black leading-tight">${d.dayNum}</span>
+                        <span class="text-[10px] ${active ? 'text-slate-300' : 'text-slate-500'}">${d.month}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.selectBookingDate = function(iso) {
+            if (!iso) return;
+            state.selectedDate = iso;
+            state.selectedSlots = [];
+            renderDateSelectorStrip();
+            renderSlots24H();
+            renderTopSelectedSummary();
+            updateBookingValidationGate();
+        };
+
+        function renderSlots24H() {
+            const bookingsForDay = state.bookings.filter(b => b.date === state.selectedDate);
+            const bookedMap = {};
+            bookingsForDay.forEach(b => {
+                (b.slotIds || []).forEach(sid => { bookedMap[sid] = b.status || 'confirmed'; });
+            });
+
+            const dayList = SLOTS_24H.filter(s => !s.isNight);
+            const nightList = SLOTS_24H.filter(s => s.isNight);
+
+            document.getElementById('day-free-count').textContent = `${toBn(dayList.filter(s => !bookedMap[s.id]).length)}টি খালি`;
+            document.getElementById('night-free-count').textContent = `${toBn(nightList.filter(s => !bookedMap[s.id]).length)}টি খালি`;
+
+            const createBtn = (slot) => {
+                const status = bookedMap[slot.id];
+                const chosen = state.selectedSlots.includes(slot.id);
+                const rate = slot.isNight ? Number(state.settings.nightRate) : Number(state.settings.dayRate);
+
+                // In Customer Link Mode, hide already booked/pending slots cleanly so customers only pick available times
+                if (status === 'confirmed' || status === 'cancel_requested' || status === 'pending') {
+                    if (state.isCustomerOnlyMode) {
+                        return '';
+                    }
+                    const isPending = status === 'pending';
+                    return `
+                        <button type="button" disabled class="p-2.5 rounded-xl ${isPending ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-rose-50 border-rose-200 text-rose-400'} border cursor-not-allowed text-left">
+                            <div class="text-xs font-semibold ${isPending ? '' : 'line-through'}">${slot.label}</div>
+                            <div class="text-[11px] font-bold ${isPending ? 'text-amber-700' : 'text-rose-600'} mt-1">${isPending ? 'অপেক্ষমাণ' : 'বুকড'}</div>
+                        </button>
+                    `;
+                }
+                return `
+                    <button type="button" onclick="toggleSlotChoice('${slot.id}')"
+                        class="p-2.5 rounded-xl border text-left flex flex-col justify-between cursor-pointer ${chosen
+                            ? 'bg-eco-600 border-eco-700 text-white'
+                            : 'bg-white border-slate-200 hover:border-eco-500 text-slate-800'}">
+                        <span class="text-xs font-semibold">${slot.label}</span>
+                        <div class="flex items-center justify-between mt-1.5">
+                            <span class="text-xs font-bold ${chosen ? 'text-white' : 'text-eco-700'}">${formatTk(rate)}</span>
+                            <span class="text-[10px] px-1.5 rounded font-bold ${chosen ? 'bg-white/25 text-white' : 'bg-emerald-50 text-eco-700'}">
+                                ${chosen ? 'নির্বাচিত' : 'খালি'}
+                            </span>
+                        </div>
+                    </button>
+                `;
+            };
+
+            document.getElementById('grid-slots-day').innerHTML = dayList.map(createBtn).join('') || `<p class="col-span-full text-xs text-slate-500 py-2">এই দিনের খালি স্লট নেই।</p>`;
+            document.getElementById('grid-slots-night').innerHTML = nightList.map(createBtn).join('') || `<p class="col-span-full text-xs text-slate-500 py-2">এই রাতের খালি স্লট নেই।</p>`;
+        }
+
+        window.toggleSlotChoice = function(slotId) {
+            const i = state.selectedSlots.indexOf(slotId);
+            if (i > -1) state.selectedSlots.splice(i, 1);
+            else state.selectedSlots.push(slotId);
+            renderSlots24H();
+            renderTopSelectedSummary();
+            updateBookingValidationGate();
+        };
+
+        function renderTopSelectedSummary() {
+            const strip = document.getElementById('selected-slots-strip');
+            const pills = document.getElementById('selected-slots-pills');
+            if (state.selectedSlots.length === 0) {
+                strip.classList.add('hidden');
+                strip.classList.remove('flex');
+                document.getElementById('top-selected-hours').textContent = '০ ঘণ্টা';
+                document.getElementById('top-selected-total').textContent = '৳ ০';
+                return;
+            }
+            strip.classList.remove('hidden');
+            strip.classList.add('flex');
+            const chosen = SLOTS_24H.filter(s => state.selectedSlots.includes(s.id));
+            let total = 0;
+            pills.innerHTML = chosen.map(s => {
+                total += s.isNight ? Number(state.settings.nightRate) : Number(state.settings.dayRate);
+                return `<span class="px-2.5 py-0.5 rounded-lg bg-eco-600 text-white font-semibold">${formatDateBn(state.selectedDate)} • ${s.label}</span>`;
+            }).join('');
+
+            document.getElementById('top-selected-hours').textContent = `${toBn(chosen.length)} ঘণ্টা`;
+            document.getElementById('top-selected-total').textContent = formatTk(total);
+        }
+
+        window.updateBookingValidationGate = function() {
+            const nameVal = (document.getElementById('cust-name')?.value || '').trim();
+            const rawPhone = (document.getElementById('cust-phone')?.value || '').trim();
+            const normalizedPhone = rawPhone.replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d))).replace(/\D/g, '');
+
+            const hasSlot = state.selectedSlots.length > 0;
+            const hasName = nameVal.length >= 2;
+            const hasPhone = normalizedPhone.length === 11;
+
+            const isReady = hasSlot && hasName && hasPhone;
+            const gateWrap = document.getElementById('booking-submit-gate');
+            const submitBtn = document.getElementById('btn-confirm-booking');
+            const hintWrap = document.getElementById('booking-incomplete-hint');
+            const checklistEl = document.getElementById('booking-missing-checklist');
+
+            if (isReady) {
+                gateWrap.classList.remove('hidden');
+                submitBtn.disabled = false;
+                hintWrap.classList.add('hidden');
+            } else {
+                gateWrap.classList.add('hidden');
+                submitBtn.disabled = true;
+                hintWrap.classList.remove('hidden');
+
+                const missing = [];
+                if (!hasSlot) missing.push('সময় স্লট');
+                if (!hasName) missing.push('নাম');
+                if (!hasPhone) missing.push('সঠিক ১১ সংখ্যার মোবাইল নম্বর');
+                checklistEl.textContent = `বুকিং বাটন চালু করতে বাকি: ${missing.join(' ও ')}।`;
+            }
+        };
+
+        window.handlePayMethodChange = function() {
+            const m = document.getElementById('cust-pay-method').value;
+            const box = document.getElementById('cust-trx-box');
+            if (m.includes('ক্যাশ')) box.classList.add('hidden');
+            else box.classList.remove('hidden');
+        };
+
+        window.submitPublicBooking = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const normalizedPhone = phone.replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d))).replace(/\D/g, '');
+
+            if (state.selectedSlots.length === 0 || name.length < 2 || normalizedPhone.length !== 11) {
+                updateBookingValidationGate();
+                showToast('সব জরুরি তথ্য সঠিকভাবে পূরণ করুন।', 'error');
+                return;
+            }
+
+            // Guard against double-booking same slot
+            const conflict = state.bookings.some(b =>
+                b.date === state.selectedDate && (b.slotIds || []).some(sid => state.selectedSlots.includes(sid))
+            );
+            if (conflict) {
+                renderSlots24H();
+                showToast('দুঃখিত, এই স্লটটি ইতিমধ্যে বুক হয়ে গেছে।', 'error');
+                return;
+            }
+
+            const payMethod = document.getElementById('cust-pay-method').value;
+            const trxId = document.getElementById('cust-trx').value.trim();
+
+            const chosen = SLOTS_24H.filter(s => state.selectedSlots.includes(s.id));
+            const totalAmount = chosen.reduce((sum, s) => sum + (s.isNight ? Number(state.settings.nightRate) : Number(state.settings.dayRate)), 0);
+            const code = 'BET-' + Math.floor(1000 + Math.random() * 9000);
+
+            const record = {
+                id: code,
+                date: state.selectedDate,
+                dateDisplay: formatDateBn(state.selectedDate),
+                slotIds: chosen.map(s => s.id),
+                slotLabels: chosen.map(s => s.label),
+                customerName: name,
+                customerPhone: phone,
+                paymentMethod: payMethod,
+                trxId,
+                totalAmount,
+                status: trxId ? 'pending' : 'confirmed',
+                bookedByPartnerName: 'অনলাইন বুকিং (কাস্টমার লিংক)',
+                createdAt: new Date().toISOString()
+            };
+
+            if (db && state.user) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'turf_bookings'), record);
+            } else {
+                state.bookings.push({ docId: 'bk-' + Date.now(), ...record });
+                saveLocalSnapshot();
+                renderSlots24H();
+                renderMyBookingsList();
+                renderLiveBookingsAdminTable();
+                renderTerminalBookingsTable();
+                renderFinancialSummary();
+            }
+
+            state.selectedSlots = [];
+            document.getElementById('public-booking-form').reset();
+            renderTopSelectedSummary();
+            updateBookingValidationGate();
+            openReceiptModal(record);
+            showToast(`বুকিং #${code} সম্পন্ন হয়েছে!`);
+        };
+
+        function renderPublicCustomSections() {
+            const box = document.getElementById('public-custom-sections-container');
+            if (!box) return;
+            if (!state.customSections.length) {
+                box.innerHTML = '';
+                return;
+            }
+            box.innerHTML = state.customSections.map(sec => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-red-600"></span> ${sec.title}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 whitespace-pre-line">${sec.body}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- 7. RECEIPTS & MY BOOKINGS ---
+        window.openReceiptModal = function(b) {
+            document.getElementById('rec-code').textContent = `#${b.id}`;
+            document.getElementById('rec-badge').textContent = b.status === 'pending' ? 'যাচাই অপেক্ষমাণ' : 'নিশ্চিতকৃত';
+            document.getElementById('rec-cust-name').textContent = b.customerName;
+            document.getElementById('rec-cust-phone').textContent = b.customerPhone;
+            document.getElementById('rec-play-date').textContent = b.dateDisplay;
+            document.getElementById('rec-play-slots').textContent = (b.slotLabels || []).join(', ');
+            document.getElementById('rec-pay-type').textContent = b.paymentMethod;
+
+            const trxRow = document.getElementById('rec-trx-row');
+            if (b.trxId) {
+                trxRow.classList.remove('hidden');
+                document.getElementById('rec-trx-val').textContent = b.trxId;
+            } else trxRow.classList.add('hidden');
+
+            document.getElementById('rec-grand-total').textContent = formatTk(b.totalAmount);
+
+            const waMsg = encodeURIComponent(
+                `BROTHERS ECO TURF বুকিং রিসিট:\n• আইডি: #${b.id}\n• নাম: ${b.customerName}\n• ফোন: ${b.customerPhone}\n• তারিখ: ${b.dateDisplay}\n• সময়: ${(b.slotLabels || []).join(', ')}\n• বিল: ৳${b.totalAmount}`
+            );
+            document.getElementById('rec-wa-share').href = `https://wa.me/88${state.settings.hotline.replace(/^88/, '')}?text=${waMsg}`;
+
+            document.getElementById('receipt-modal').classList.remove('hidden');
+            document.getElementById('receipt-modal').classList.add('flex');
+        };
+
+        window.openReceiptByCode = function(id) {
+            const found = state.bookings.find(b => b.id === id);
+            if (found) openReceiptModal(found);
+        };
+
+        window.closeReceiptModal = function() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+            document.getElementById('receipt-modal').classList.remove('flex');
+        };
+
+        function renderMyBookingsList() {
+            const q = (document.getElementById('my-booking-search').value || '').trim().toLowerCase();
+            const list = state.bookings.filter(b =>
+                !q || (b.id || '').toLowerCase().includes(q) || (b.customerPhone || '').includes(q) || (b.customerName || '').toLowerCase().includes(q)
+            ).slice().reverse();
+
+            const box = document.getElementById('my-bookings-cards');
+            if (!list.length) {
+                box.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">কোনো বুকিং পাওয়া যায়নি।</div>`;
+                return;
+            }
+            box.innerHTML = list.map(b => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                            <span class="font-display font-bold text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-900">#${b.id}</span>
+                            <span class="text-xs font-bold ${b.status === 'pending' ? 'text-amber-600' : 'text-eco-600'}">
+                                ${b.status === 'pending' ? '● যাচাই চলছে' : '● নিশ্চিতকৃত'}
+                            </span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mt-2.5">${b.dateDisplay}</h4>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            ${(b.slotLabels || []).map(l => `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${l}</span>`).join('')}
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-600 space-y-1">
+                            <div class="flex justify-between"><span>গ্রাহক:</span><span class="font-bold text-slate-900">${b.customerName} (${b.customerPhone})</span></div>
+                            <div class="flex justify-between"><span>বিল:</span><span class="font-bold text-eco-700">${formatTk(b.totalAmount)}</span></div>
+                        </div>
+                    </div>
+                    <button onclick="openReceiptByCode('${b.id}')" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                        রিসিট দেখুন
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // --- 8. GALLERY ---
+        function renderPublicGallery() {
+            const cat = document.getElementById('gallery-cat-filter').value;
+            const items = state.gallery.filter(g => cat === 'all' || g.category === cat).slice().reverse();
+            const isSuperAdmin = Boolean(state.loggedAdminId);
+
+            document.getElementById('public-gallery-grid').innerHTML = items.map(g => `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col">
+                    <div onclick="openLightbox('${g.imageUrl}', '${g.title}', '${g.category}')" class="relative h-48 overflow-hidden cursor-pointer bg-slate-100">
+                        <img src="${g.imageUrl}" alt="${g.title}" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-white/95 text-[11px] font-bold text-slate-900">${g.category}</span>
+                    </div>
+                    <div class="p-3.5 flex items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">${g.title}</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">${g.date || ''}</p>
+                        </div>
+                        ${isSuperAdmin && g.docId !== 'default-arena' ? `
+                            <button onclick="removeGalleryPhoto('${g.docId}')" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs cursor-pointer">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 9. EXPENSES PAGE ('খরচ' IN HEADER) ---
+        function populateLowerExpensePartnerSelect() {
+            const sel = document.getElementById('lower-exp-partner-select');
+            const chip = document.getElementById('lower-exp-partner-chip');
+            const dateInp = document.getElementById('lower-exp-date');
+            if (!sel) return;
+
+            if (dateInp && !dateInp.value) dateInp.value = todayISO();
+
+            const activeTerminal = getActiveTerminal();
+            const activePartner = activeTerminal
+                ? state.partners.find(p => p.id === activeTerminal.partnerId)
+                : (state.loggedAdminId ? state.partners[0] : null);
+
+            sel.innerHTML = state.partners.map(p =>
+                `<option value="${p.id}">#${toBn(p.slotNo)} — ${p.name} ${p.role === 'super_admin' ? '(অ্যাডমিন)' : '(শেয়ারহোল্ডার)'}</option>`
+            ).join('');
+
+            if (activePartner) {
+                sel.value = activePartner.id;
+                chip.textContent = `${activePartner.name} (#${toBn(activePartner.slotNo)})`;
+            } else {
+                chip.textContent = 'শেয়ারহোল্ডার';
+            }
+            previewLowerExpensePartner();
+        }
+
+        window.previewLowerExpensePartner = function() {
+            const pid = document.getElementById('lower-exp-partner-select')?.value;
+            const p = state.partners.find(item => item.id === pid) || state.partners[0];
+            if (!p) return;
+            document.getElementById('lower-exp-p-photo').src = p.photoUrl || DEFAULT_PARTNER_AVATAR;
+            document.getElementById('lower-exp-p-no').textContent = `শেয়ারহোল্ডার নং #${toBn(p.slotNo)} ${p.role === 'super_admin' ? '• অ্যাডমিন' : ''}`;
+            document.getElementById('lower-exp-p-name').textContent = p.name;
+        };
+
+        window.syncLowerExpenseNotePlaceholder = function() {
+            const cat = document.getElementById('lower-exp-category')?.value || '';
+            const noteInp = document.getElementById('lower-exp-note');
+            if (!noteInp) return;
+            if (cat.includes('যাতায়াত')) noteInp.placeholder = 'যেমন: লামা যাতায়াত ভাড়া';
+            else if (cat.includes('নাস্তা')) noteInp.placeholder = 'যেমন: সকাল/রাতের নাস্তা';
+            else noteInp.placeholder = 'খরচের বিস্তারিত...';
+        };
+
+        window.submitLowerShareholderExpense = async function(e) {
+            e.preventDefault();
+            const pid = document.getElementById('lower-exp-partner-select').value;
+            const partner = state.partners.find(p => p.id === pid) || state.partners[0];
+            if (!partner) return;
+
+            const category = document.getElementById('lower-exp-category').value;
+            const note = document.getElementById('lower-exp-note').value.trim();
+            const amount = Number(document.getElementById('lower-exp-amount').value);
+            const date = document.getElementById('lower-exp-date').value || todayISO();
+            if (!amount || amount <= 0) return;
+
+            const fullTitle = note ? `${category} — ${note}` : category;
+            const expenseDoc = {
+                title: fullTitle, category, note, amount, date,
+                addedBy: partner.name, partnerId: partner.id,
+                partnerSlotNo: partner.slotNo, partnerPhotoUrl: partner.photoUrl || ''
+            };
+
+            if (db && state.user) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'turf_expenses'), expenseDoc);
+            } else {
+                state.expenses.push({ docId: 'exp-' + Date.now(), ...expenseDoc });
+                saveLocalSnapshot();
+                renderFinancialSummary();
+                renderTodayExpensesBox();
+                renderArchiveByDate();
+            }
+
+            document.getElementById('lower-exp-amount').value = '';
+            document.getElementById('lower-exp-note').value = '';
+            renderLowerExpensesFeed();
+            showToast(`${partner.name}-এর খরচ সামারিতে যুক্ত হয়েছে!`);
+        };
+
+        window.renderLowerExpensesFeed = function() {
+            const feed = document.getElementById('lower-expenses-feed');
+            const filterDate = document.getElementById('exp-filter-date')?.value || '';
+
+            const today = todayISO();
+            const todayTotal = state.expenses.filter(ex => ex.date === today).reduce((s, ex) => s + Number(ex.amount || 0), 0);
+            const allTotal = state.expenses.reduce((s, ex) => s + Number(ex.amount || 0), 0);
+            const totalInc = state.bookings.reduce((s, b) => s + Number(b.totalAmount || 0), 0);
+
+            document.getElementById('header-exp-pill').textContent = `৳${toBn(todayTotal)}`;
+            document.getElementById('exp-view-today-pill').textContent = `আজকের খরচ: ${formatTk(todayTotal)}`;
+            document.getElementById('exp-view-total-pill').textContent = `সর্বমোট খরচ: ${formatTk(allTotal)}`;
+            document.getElementById('exp-kpi-today').textContent = formatTk(todayTotal);
+            document.getElementById('exp-kpi-all').textContent = formatTk(allTotal);
+            document.getElementById('exp-kpi-income').textContent = formatTk(totalInc);
+            document.getElementById('exp-kpi-net').textContent = formatTk(totalInc - allTotal);
+
+            if (!feed) return;
+            const sorted = state.expenses
+                .filter(ex => !filterDate || ex.date === filterDate)
+                .slice()
+                .reverse();
+            const isAdmin = Boolean(state.loggedAdminId);
+
+            if (!sorted.length) {
+                feed.innerHTML = `<div class="p-5 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-slate-200">কোনো খরচ যুক্ত হয়নি।</div>`;
+                return;
+            }
+
+            feed.innerHTML = sorted.map(ex => {
+                const matched = state.partners.find(p => p.id === ex.partnerId || p.name === ex.addedBy);
+                const photoSrc = ex.partnerPhotoUrl || matched?.photoUrl || DEFAULT_PARTNER_AVATAR;
+                const slotNum = ex.partnerSlotNo || matched?.slotNo;
+                const displayName = ex.addedBy || matched?.name || 'শেয়ারহোল্ডার';
+
+                return `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${photoSrc}" alt="${displayName}" class="w-10 h-10 rounded-xl object-cover border border-slate-300 bg-white shrink-0">
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${ex.title}</div>
+                                <div class="text-[11px] text-slate-600 flex flex-wrap items-center gap-1.5 mt-0.5">
+                                    <span class="font-bold text-eco-700">${slotNum ? `#${toBn(slotNum)} ` : ''}${displayName}</span>
+                                    <span>•</span>
+                                    <span>${formatDateBn(ex.date)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-sm font-black text-rose-600">${formatTk(ex.amount)}</span>
+                            ${isAdmin ? `<button onclick="deleteExpenseRecord('${ex.docId}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.uploadNewGalleryImage = function(e) {
+            e.preventDefault();
+            if (!state.loggedAdminId) return;
+            const title = document.getElementById('gal-inp-title').value.trim();
+            const category = document.getElementById('gal-inp-cat').value;
+            const file = document.getElementById('gal-inp-file').files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = async function() {
+                    const canvas = document.createElement('canvas');
+                    const scale = Math.min(1, 860 / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.78);
+
+                    const item = { title, category, imageUrl: compressed, uploadedBy: 'সুপার অ্যাডমিন', date: new Date().toLocaleDateString('bn-BD') };
+                    if (db && state.user) await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'turf_gallery'), item);
+                    else { state.gallery.push({ docId: 'g-' + Date.now(), ...item }); saveLocalSnapshot(); renderPublicGallery(); }
+
+                    e.target.reset();
+                    showToast('গ্যালারিতে ছবি যোগ হয়েছে!');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.removeGalleryPhoto = async function(docId) {
+            if (!state.loggedAdminId) return;
+            if (db && state.user) await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'turf_gallery', docId));
+            else {
+                state.gallery = state.gallery.filter(g => g.docId !== docId);
+                saveLocalSnapshot();
+                renderPublicGallery();
+            }
+            showToast('ছবিটি মুছে ফেলা হয়েছে।', 'warn');
+        };
+
+        window.openLightbox = (url, title, cat) => {
+            document.getElementById('lb-img').src = url;
+            document.getElementById('lb-title').textContent = title;
+            document.getElementById('lb-cat').textContent = cat;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+            document.getElementById('lightbox-modal').classList.add('flex');
+        };
+        window.closeLightbox = () => {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-modal').classList.remove('flex');
+        };
+
+        // --- 10. MASTER SERVER ('আপডেট') & TERMINAL ACCESS ('টার্মিনাল #১, #২...') ---
+        function getActiveTerminal() {
+            if (!state.loggedTerminalId) return null;
+            return state.terminals.find(t => t.id === state.loggedTerminalId && t.active) || null;
+        }
+
+        function setStandaloneUpdateWorkspaceMode(active) {
+            state.isInsideStandaloneUpdate = active;
+            const normalHeaderControls = document.getElementById('header-action-controls');
+            const updateHeaderActions = document.getElementById('update-workspace-header-actions');
+            const footer = document.getElementById('main-app-footer');
+
+            if (active) {
+                normalHeaderControls?.classList.add('hidden');
+                updateHeaderActions?.classList.remove('hidden');
+                updateHeaderActions?.classList.add('flex');
+                footer?.classList.add('hidden');
+            } else {
+                normalHeaderControls?.classList.remove('hidden');
+                updateHeaderActions?.classList.add('hidden');
+                updateHeaderActions?.classList.remove('flex');
+                footer?.classList.remove('hidden');
+            }
+        }
+
+        window.handleAdminUpdateNavClick = function() {
+            if (state.isCustomerOnlyMode) return;
+            if (state.loggedAdminId) {
+                switchMainTab('management');
+            } else {
+                document.getElementById('admin-login-pin').value = '';
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                document.getElementById('admin-login-modal').classList.add('flex');
+            }
+        };
+
+        window.closeAdminLoginModal = function() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('flex');
+        };
+
+        window.submitAdminLogin = function(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-login-pin').value.trim();
+            if (pin !== String(state.settings.adminPin)) {
+                showToast('ভুল অ্যাডমিন পিন!', 'error');
+                return;
+            }
+            state.loggedAdminId = state.partners[0].id;
+            closeAdminLoginModal();
+            syncSessionHeaderUI();
+            switchMainTab('management');
+            showToast('মূল সার্ভার (আপডেট প্যানেল) চালু হয়েছে!');
+        };
+
+        window.logoutPartnerSession = function() {
+            state.loggedAdminId = null;
+            setStandaloneUpdateWorkspaceMode(false);
+            syncSessionHeaderUI();
+            switchMainTab('book');
+            showToast('আপডেট প্যানেল থেকে বের হয়েছেন।', 'warn');
+        };
+
+        window.handleTerminalNavClick = function() {
+            if (state.isCustomerOnlyMode) return;
+            if (getActiveTerminal()) {
+                switchMainTab('terminal');
+                return;
+            }
+            const activeTerminals = state.terminals.filter(t => t.active);
+            const sel = document.getElementById('terminal-login-select');
+            if (!activeTerminals.length) {
+                showToast('বর্তমানে কোনো সক্রিয় টার্মিনাল নেই। আপডেট প্যানেল থেকে অ্যাক্সেস চালু করুন।', 'warn');
+                return;
+            }
+            sel.innerHTML = activeTerminals.map(t => {
+                const p = state.partners.find(pt => pt.id === t.partnerId);
+                return `<option value="${t.id}">টার্মিনাল #${toBn(t.terminalNo)} — ${p ? p.name : t.name}</option>`;
+            }).join('');
+
+            document.getElementById('terminal-login-pin').value = '';
+            document.getElementById('terminal-login-modal').classList.remove('hidden');
+            document.getElementById('terminal-login-modal').classList.add('flex');
+        };
+
+        window.closeTerminalLoginModal = function() {
+            document.getElementById('terminal-login-modal').classList.add('hidden');
+            document.getElementById('terminal-login-modal').classList.remove('flex');
+        };
+
+        window.submitTerminalLogin = function(e) {
+            e.preventDefault();
+            const tid = document.getElementById('terminal-login-select').value;
+            const pin = document.getElementById('terminal-login-pin').value.trim();
+            const term = state.terminals.find(t => t.id === tid && t.active);
+            if (!term) {
+                showToast('টার্মিনাল অ্যাক্সেস বন্ধ আছে।', 'error');
+                return;
+            }
+            if (pin !== String(term.pin)) {
+                showToast('ভুল টার্মিনাল পিন!', 'error');
+                return;
+            }
+            state.loggedTerminalId = term.id;
+            closeTerminalLoginModal();
+            syncSessionHeaderUI();
+            switchMainTab('terminal');
+            showToast(`টার্মিনাল #${toBn(term.terminalNo)} চালু হয়েছে!`);
+        };
+
+        window.logoutTerminalSession = function() {
+            state.loggedTerminalId = null;
+            syncSessionHeaderUI();
+            switchMainTab('book');
+            showToast('টার্মিনাল লগআউট সম্পন্ন।', 'warn');
+        };
+
+        function syncSessionHeaderUI() {
+            const adminIcon = document.getElementById('header-admin-lock-icon');
+            const adminLabel = document.getElementById('header-admin-label');
+            if (state.loggedAdminId) {
+                adminLabel.textContent = 'আপডেট (সক্রিয়)';
+                adminIcon.className = 'fa-solid fa-unlock text-emerald-200';
+                const adminPartner = state.partners[0];
+                document.getElementById('logged-partner-avatar').src = adminPartner.photoUrl || DEFAULT_PARTNER_AVATAR;
+                document.getElementById('logged-partner-title').textContent = adminPartner.name;
+                renderBulkPartnerNamesEditor();
+                renderAdminCustomSectionsList();
+                renderTerminalsControlGrid();
+            } else {
+                adminLabel.textContent = 'আপডেট';
+                adminIcon.className = 'fa-solid fa-shield-halved text-amber-200';
+            }
+
+            const term = getActiveTerminal();
+            const termLabel = document.getElementById('header-term-label');
+            if (term) {
+                const p = state.partners.find(pt => pt.id === term.partnerId);
+                termLabel.textContent = `টার্মিনাল #${toBn(term.terminalNo)}`;
+                document.getElementById('term-number-badge').textContent = `টার্মিনাল #${toBn(term.terminalNo)}`;
+                document.getElementById('term-logged-name').textContent = p ? p.name : term.name;
+                document.getElementById('term-logged-avatar').src = p?.photoUrl || DEFAULT_PARTNER_AVATAR;
+                renderTerminalBookingsTable();
+            } else {
+                termLabel.textContent = 'টার্মিনাল';
+            }
+
+            document.getElementById('exp-item-date').value = todayISO();
+            populateLowerExpensePartnerSelect();
+            renderFinancialSummary();
+            renderTodayExpensesBox();
+            renderLiveBookingsAdminTable();
+            renderArchiveByDate();
+            renderPartnersPrivateDirectory();
+        }
+
+        // SINGLE-OPEN CLEAN TABS IN 'আপডেট' (NO DUPLICATE ACCORDIONS)
+        window.openExclusiveMgmtModule = function(modKey) {
+            const allKeys = ['summary', 'bookings', 'terminals', 'history', 'partners', 'gallery', 'editor', 'devhub'];
+            allKeys.forEach(k => {
+                const panel = document.getElementById(`panel-mgmt-${k}`);
+                const pill = document.getElementById(`pill-mgmt-${k}`);
+                if (!panel || !pill) return;
+
+                if (k === modKey) {
+                    panel.classList.remove('hidden');
+                    pill.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+                    pill.classList.remove('bg-white', 'text-slate-700', 'text-eco-800', 'text-amber-800', 'text-indigo-800');
+                } else {
+                    panel.classList.add('hidden');
+                    pill.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+                    pill.classList.add('bg-white', 'text-slate-700');
+                }
+            });
+        };
+
+        window.switchMainTab = function(tab) {
+            if (state.isCustomerOnlyMode) {
+                tab = 'book';
+            }
+            if (tab === 'management' && !state.loggedAdminId) {
+                handleAdminUpdateNavClick();
+                return;
+            }
+            if (tab === 'terminal' && !getActiveTerminal()) {
+                handleTerminalNavClick();
+                return;
+            }
+
+            // Entering 'management' ('আপডেট') opens as a clean standalone page-like view
+            setStandaloneUpdateWorkspaceMode(tab === 'management');
+
+            const tabMap = {
+                'book': 'nav-tab-book',
+                'my-bookings': 'nav-tab-my-bookings',
+                'gallery': 'nav-tab-gallery',
+                'expenses': 'nav-tab-expenses'
+            };
+
+            ['book', 'my-bookings', 'gallery', 'expenses', 'terminal', 'management'].forEach(t => {
+                const sec = document.getElementById(`view-${t}`);
+                if (!sec) return;
+                if (t === tab) sec.classList.remove('hidden');
+                else sec.classList.add('hidden');
+            });
+
+            Object.entries(tabMap).forEach(([tKey, btnId]) => {
+                const btn = document.getElementById(btnId);
+                if (!btn) return;
+                if (tKey === tab) {
+                    btn.classList.add('bg-slate-900', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700', 'bg-rose-50', 'text-rose-800');
+                } else {
+                    btn.classList.remove('bg-slate-900', 'text-white');
+                    if (tKey === 'expenses') btn.classList.add('bg-rose-50', 'text-rose-800');
+                    else btn.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+
+            if (tab === 'expenses') {
+                populateLowerExpensePartnerSelect();
+                renderLowerExpensesFeed();
+            }
+            if (tab === 'terminal') {
+                renderTerminalBookingsTable();
+                renderFinancialSummary();
+            }
+            if (tab === 'management') {
+                renderPartnersPrivateDirectory();
+                renderTerminalsControlGrid();
+            }
+        };
+
+        // --- TERMINAL MANAGEMENT + WHATSAPP LINK SENDER BY SUPER ADMIN ---
+        function getBaseAppUrl() {
+            return window.location.href.split('#')[0].split('?')[0];
+        }
+
+        function getCustomerBookingLink() {
+            return `${getBaseAppUrl()}?mode=customer#customer-book`;
+        }
+
+        function getTerminalLink() {
+            return `${getBaseAppUrl()}#terminal`;
+        }
+
+        function renderTerminalsControlGrid() {
+            const box = document.getElementById('terminals-control-grid');
+            if (!box) return;
+
+            const termUrl = getTerminalLink();
+
+            box.innerHTML = state.terminals.map((t, idx) => {
+                const holder = state.partners.find(p => p.id === t.partnerId);
+                const holderName = holder ? holder.name : t.name;
+                const waDigits = (holder?.phone || '').replace(/\D/g, '');
+                const waIntl = waDigits ? (waDigits.startsWith('88') ? waDigits : `88${waDigits}`) : '';
+
+                const shareText = encodeURIComponent(
+                    `BROTHERS ECO TURF (লামা) — টার্মিনাল #${t.terminalNo} অ্যাক্সেস\n` +
+                    `দায়িত্বপ্রাপ্ত: ${holderName}\n` +
+                    `টার্মিনাল পিন: ${t.pin}\n` +
+                    `লিংক: ${termUrl}\n` +
+                    `(লিংকে ঢুকে টার্মিনাল পিন দিয়ে লগইন করুন; আপডেট প্যানেল ছাড়া অনুমোদিত কাজ করতে পারবেন।)`
+                );
+                const waHref = waIntl
+                    ? `https://wa.me/${waIntl}?text=${shareText}`
+                    : `https://wa.me/?text=${shareText}`;
+
+                return `
+                    <div class="p-4 rounded-2xl border ${t.active ? 'border-eco-500 bg-emerald-50/30' : 'border-slate-200 bg-slate-50'} space-y-3 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-black">টার্মিনাল #${toBn(t.terminalNo)}</span>
+                            <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer ${t.active ? 'text-eco-700' : 'text-slate-500'}">
+                                <input type="checkbox" ${t.active ? 'checked' : ''} onchange="toggleTerminalActive(${idx}, this.checked)" class="accent-eco-600 w-4 h-4">
+                                <span>${t.active ? 'অ্যাক্সেস চালু' : 'বন্ধ'}</span>
+                            </label>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">শেয়ারহোল্ডার (বায়োডাটা থেকে অটো সিঙ্ক)</label>
+                            <select onchange="updateTerminalHolder(${idx}, this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold">
+                                ${state.partners.map(p => `<option value="${p.id}" ${p.id === t.partnerId ? 'selected' : ''}>#${toBn(p.slotNo)} ${p.name}</option>`).join('')}
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">টার্মিনাল পিন</label>
+                                <input type="text" value="${t.pin}" onchange="updateTerminalPin(${idx}, this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl font-mono font-bold text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">WhatsApp নম্বর</label>
+                                <input type="tel" value="${holder?.phone || ''}" placeholder="01XXXXXXXXX" onchange="updatePartnerWhatsAppFromTerminal('${t.partnerId}', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl font-semibold text-xs">
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex items-center gap-2">
+                            <a href="${waHref}" target="_blank" rel="noopener"
+                                class="flex-grow py-2 px-3 rounded-xl bg-eco-600 hover:bg-eco-700 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>WhatsApp-এ লিংক পাঠান</span>
+                            </a>
+                            ${state.terminals.length > 1 ? `
+                                <button type="button" onclick="removeTerminalSlot(${idx})" title="টার্মিনাল মুছুন" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white cursor-pointer">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.updatePartnerWhatsAppFromTerminal = async function(partnerId, newPhone) {
+            if (!state.loggedAdminId) return;
+            const p = state.partners.find(item => item.id === partnerId);
+            if (!p) return;
+            p.phone = newPhone.trim();
+            await persistMasterState();
+            renderTerminalsControlGrid();
+            renderPartnersPrivateDirectory();
+            showToast(`${p.name}-এর WhatsApp নম্বর আপডেট হয়েছে!`);
+        };
+
+        window.addNewTerminalSlot = async function() {
+            if (!state.loggedAdminId) return;
+            const nextNo = state.terminals.length + 1;
+            const defaultPartner = state.partners[Math.min(nextNo, state.partners.length - 1)]?.id || 'partner-2';
+            state.terminals.push({
+                id: 'term-' + Date.now(),
+                terminalNo: nextNo,
+                name: `টার্মিনাল #${toBn(nextNo)}`,
+                partnerId: defaultPartner,
+                pin: String(1100 + nextNo * 11),
+                active: true
+            });
+            await persistMasterState();
+            renderTerminalsControlGrid();
+            showToast(`টার্মিনাল #${toBn(nextNo)} যুক্ত হয়েছে!`);
+        };
+
+        window.toggleTerminalActive = async function(idx, isChecked) {
+            if (!state.loggedAdminId) return;
+            state.terminals[idx].active = isChecked;
+            await persistMasterState();
+            renderTerminalsControlGrid();
+            showToast(`টার্মিনাল #${toBn(state.terminals[idx].terminalNo)} ${isChecked ? 'চালু' : 'বন্ধ'} করা হয়েছে।`);
+        };
+
+        window.updateTerminalHolder = async function(idx, partnerId) {
+            if (!state.loggedAdminId) return;
+            state.terminals[idx].partnerId = partnerId;
+            await persistMasterState();
+            renderTerminalsControlGrid();
+            showToast('টার্মিনাল ব্যবহারকারী আপডেট হয়েছে!');
+        };
+
+        window.updateTerminalPin = async function(idx, newPin) {
+            if (!state.loggedAdminId || !newPin.trim()) return;
+            state.terminals[idx].pin = newPin.trim();
+            await persistMasterState();
+            renderTerminalsControlGrid();
+            showToast('টার্মিনাল পিন আপডেট হয়েছে!');
+        };
+
+        window.removeTerminalSlot = async function(idx) {
+            if (!state.loggedAdminId) return;
+            state.terminals.splice(idx, 1);
+            state.terminals.forEach((t, i) => { t.terminalNo = i + 1; });
+            await persistMasterState();
+            renderTerminalsControlGrid();
+            showToast('টার্মিনাল অপসারণ করা হয়েছে।', 'warn');
+        };
+
+        // --- TERMINAL LIVE BOOKINGS TABLE ---
+        window.renderTerminalBookingsTable = function() {
+            const tbody = document.getElementById('term-bookings-tbody');
+            if (!tbody) return;
+            const q = (document.getElementById('term-search-input')?.value || '').trim().toLowerCase();
+
+            const filtered = state.bookings.filter(b =>
+                !q || (b.id || '').toLowerCase().includes(q) || (b.customerName || '').toLowerCase().includes(q) || (b.customerPhone || '').includes(q)
+            ).slice().reverse();
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">কোনো বুকিং নেই।</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(b => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-display font-bold text-slate-900">#${b.id}</td>
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-slate-900">${b.customerName}</div>
+                        <div class="text-[11px] text-slate-500">${b.customerPhone}</div>
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="font-semibold text-slate-800">${b.dateDisplay}</div>
+                        <div class="text-[11px] text-slate-500">${(b.slotLabels || []).join(', ')}</div>
+                    </td>
+                    <td class="py-3 px-4 text-xs">
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-eco-700 font-bold">${b.bookedByPartnerName || 'অনলাইন বুকিং'}</span>
+                    </td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${formatTk(b.totalAmount)}</td>
+                    <td class="py-3 px-4">
+                        ${b.status === 'pending'
+                            ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">অপেক্ষমাণ</span>`
+                            : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-eco-700 text-[11px] font-bold">নিশ্চিতকৃত</span>`}
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        // --- FINANCIAL SUMMARY & ADMIN TABLES ---
+        function renderFinancialSummary() {
+            const today = todayISO();
+            const todayBookings = state.bookings.filter(b => b.date === today);
+            const todayInc = todayBookings.reduce((s, b) => s + Number(b.totalAmount || 0), 0);
+            const todayExp = state.expenses.filter(e => e.date === today).reduce((s, e) => s + Number(e.amount || 0), 0);
+
+            const totalInc = state.bookings.reduce((s, b) => s + Number(b.totalAmount || 0), 0);
+            const totalExp = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+            const perPartnerShare = Math.round((totalInc - totalExp) / 14);
+
+            document.getElementById('kpi-today-inc').textContent = formatTk(todayInc);
+            document.getElementById('kpi-today-exp').textContent = formatTk(todayExp);
+            document.getElementById('kpi-today-net').textContent = formatTk(todayInc - todayExp);
+            document.getElementById('kpi-per-share').textContent = formatTk(perPartnerShare);
+
+            document.getElementById('term-kpi-count').textContent = `${toBn(todayBookings.length)} টি`;
+            document.getElementById('term-kpi-inc').textContent = formatTk(todayInc);
+            document.getElementById('term-kpi-exp').textContent = formatTk(todayExp);
+            document.getElementById('term-kpi-share').textContent = formatTk(perPartnerShare);
+
+            document.getElementById('header-exp-pill').textContent = `৳${toBn(todayExp)}`;
+        }
+
+        window.addDailyExpense = async function(e) {
+            e.preventDefault();
+            if (!state.loggedAdminId) return;
+
+            const title = document.getElementById('exp-item-name').value.trim();
+            const amount = Number(document.getElementById('exp-item-amount').value);
+            const date = document.getElementById('exp-item-date').value || todayISO();
+            const adminP = state.partners[0];
+
+            const expObj = {
+                title, amount, date, addedBy: adminP.name, partnerId: adminP.id,
+                partnerSlotNo: adminP.slotNo, partnerPhotoUrl: adminP.photoUrl || ''
+            };
+
+            if (db && state.user) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'turf_expenses'), expObj);
+            } else {
+                state.expenses.push({ docId: 'exp-' + Date.now(), ...expObj });
+                saveLocalSnapshot();
+                renderFinancialSummary();
+                renderTodayExpensesBox();
+                renderLowerExpensesFeed();
+            }
+            document.getElementById('exp-item-name').value = '';
+            document.getElementById('exp-item-amount').value = '';
+            showToast('খরচ সংরক্ষিত হয়েছে!');
+        };
+
+        function renderTodayExpensesBox() {
+            const today = todayISO();
+            const list = state.expenses.filter(e => e.date === today).slice().reverse();
+            document.getElementById('today-exp-badge').textContent = `${toBn(list.length)}টি খরচ`;
+            const isAdmin = Boolean(state.loggedAdminId);
+
+            const box = document.getElementById('today-expenses-container');
+            if (!list.length) {
+                box.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">আজকের কোনো খরচ নেই।</p>`;
+                return;
+            }
+            box.innerHTML = list.map(ex => `
+                <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
+                    <div>
+                        <div class="font-bold text-slate-900">${ex.title}</div>
+                        <div class="text-[11px] text-slate-500">এন্ট্রি: ${ex.addedBy || 'পার্টনার'}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-rose-600 text-sm">${formatTk(ex.amount)}</span>
+                        ${isAdmin ? `<button onclick="deleteExpenseRecord('${ex.docId}')" class="text-slate-400 hover:text-rose-600 cursor-pointer"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.deleteExpenseRecord = async function(docId) {
+            if (!state.loggedAdminId) return;
+            if (db && state.user) await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'turf_expenses', docId));
+            else {
+                state.expenses = state.expenses.filter(e => e.docId !== docId);
+                saveLocalSnapshot();
+                renderFinancialSummary();
+                renderTodayExpensesBox();
+                renderLowerExpensesFeed();
+            }
+            showToast('খরচটি মুছে ফেলা হয়েছে।', 'warn');
+        };
+
+        window.renderLiveBookingsAdminTable = function() {
+            const tbody = document.getElementById('live-bookings-tbody');
+            if (!tbody) return;
+            const st = document.getElementById('live-status-filter').value;
+            const q = (document.getElementById('live-search-input').value || '').trim().toLowerCase();
+            const isSuperAdmin = Boolean(state.loggedAdminId);
+
+            const filtered = state.bookings.filter(b => {
+                const m1 = st === 'all' || b.status === st;
+                const m2 = !q || (b.id || '').toLowerCase().includes(q) || (b.customerName || '').toLowerCase().includes(q) || (b.customerPhone || '').includes(q);
+                return m1 && m2;
+            }).slice().reverse();
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">কোনো বুকিং নেই।</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(b => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-display font-bold text-slate-900">#${b.id}</td>
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-slate-900">${b.customerName}</div>
+                        <div class="text-[11px] text-slate-500">${b.customerPhone}</div>
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="font-semibold text-slate-800">${b.dateDisplay}</div>
+                        <div class="text-[11px] text-slate-500">${(b.slotLabels || []).join(', ')}</div>
+                    </td>
+                    <td class="py-3 px-4 text-xs">
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-eco-700 font-bold">${b.bookedByPartnerName || 'অনলাইন বুকিং'}</span>
+                        <div class="text-[11px] text-slate-500 mt-0.5">${b.paymentMethod} ${b.trxId ? `(${b.trxId})` : ''}</div>
+                    </td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${formatTk(b.totalAmount)}</td>
+                    <td class="py-3 px-4">
+                        ${b.status === 'pending'
+                            ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">অপেক্ষমাণ</span>`
+                            : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-eco-700 text-[11px] font-bold">নিশ্চিতকৃত</span>`}
+                    </td>
+                    <td class="py-3 px-4 text-right space-x-1">
+                        ${b.status === 'pending' ? `<button onclick="verifyPendingBooking('${b.docId}', '${b.id}')" class="px-2.5 py-1 rounded-lg bg-eco-600 text-white text-xs font-bold cursor-pointer">নিশ্চিত</button>` : ''}
+                        ${isSuperAdmin ? `<button onclick="deleteBookingByAdmin('${b.docId}', '${b.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold cursor-pointer">বাতিল</button>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        window.verifyPendingBooking = async function(docId, code) {
+            if (!state.loggedAdminId) return;
+            if (db && state.user) await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'turf_bookings', docId), { status: 'confirmed' });
+            else {
+                const f = state.bookings.find(b => b.docId === docId);
+                if (f) f.status = 'confirmed';
+                saveLocalSnapshot();
+                renderLiveBookingsAdminTable();
+                renderTerminalBookingsTable();
+                renderMyBookingsList();
+                renderSlots24H();
+            }
+            showToast(`বুকিং #${code} নিশ্চিত হয়েছে!`);
+        };
+
+        window.deleteBookingByAdmin = async function(docId, code) {
+            if (!state.loggedAdminId) return;
+            if (db && state.user) await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'turf_bookings', docId));
+            else {
+                state.bookings = state.bookings.filter(b => b.docId !== docId);
+                saveLocalSnapshot();
+                renderLiveBookingsAdminTable();
+                renderTerminalBookingsTable();
+                renderMyBookingsList();
+                renderSlots24H();
+                renderFinancialSummary();
+            }
+            showToast(`বুকিং #${code} বাতিল হয়েছে।`, 'warn');
+        };
+
+        window.openOfflineBookingModal = function() {
+            const term = getActiveTerminal();
+            const isAdmin = Boolean(state.loggedAdminId);
+            if (!term && !isAdmin) return;
+
+            let creatorTag = 'মূল সার্ভার (সুপার অ্যাডমিন)';
+            if (term) {
+                const p = state.partners.find(pt => pt.id === term.partnerId);
+                creatorTag = `টার্মিনাল #${toBn(term.terminalNo)} (${p ? p.name : term.name})`;
+            }
+
+            document.getElementById('offline-creator-label').textContent = `এন্ট্রিকারী: ${creatorTag}`;
+            document.getElementById('off-date').value = state.selectedDate || todayISO();
+            document.getElementById('off-slot').innerHTML = SLOTS_24H.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
+            document.getElementById('offline-booking-modal').classList.remove('hidden');
+            document.getElementById('offline-booking-modal').classList.add('flex');
+        };
+        window.closeOfflineBookingModal = function() {
+            document.getElementById('offline-booking-modal').classList.add('hidden');
+            document.getElementById('offline-booking-modal').classList.remove('flex');
+        };
+
+        window.submitOfflineBooking = async function(e) {
+            e.preventDefault();
+            const term = getActiveTerminal();
+            const isAdmin = Boolean(state.loggedAdminId);
+            if (!term && !isAdmin) return;
+
+            let creatorTag = 'মূল সার্ভার (সুপার অ্যাডমিন)';
+            if (term) {
+                const p = state.partners.find(pt => pt.id === term.partnerId);
+                creatorTag = `টার্মিনাল #${toBn(term.terminalNo)} (${p ? p.name : term.name})`;
+            }
+
+            const dateIso = document.getElementById('off-date').value;
+            const slotId = document.getElementById('off-slot').value;
+            const name = document.getElementById('off-name').value.trim();
+            const phone = document.getElementById('off-phone').value.trim();
+
+            if (state.bookings.some(b => b.date === dateIso && (b.slotIds || []).includes(slotId))) {
+                showToast('এই সময়ে ইতিমধ্যে বুকিং আছে!', 'error');
+                return;
+            }
+
+            const slot = SLOTS_24H.find(s => s.id === slotId);
+            const rate = slot.isNight ? Number(state.settings.nightRate) : Number(state.settings.dayRate);
+            const code = 'BET-' + Math.floor(1000 + Math.random() * 9000);
+
+            const rec = {
+                id: code, date: dateIso, dateDisplay: formatDateBn(dateIso),
+                slotIds: [slotId], slotLabels: [slot.label],
+                customerName: name, customerPhone: phone,
+                paymentMethod: 'মাঠে সরাসরি ক্যাশ', trxId: '',
+                totalAmount: rate, status: 'confirmed',
+                bookedByPartnerName: creatorTag, createdAt: new Date().toISOString()
+            };
+
+            if (db && state.user) await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'turf_bookings'), rec);
+            else {
+                state.bookings.push({ docId: 'bk-' + Date.now(), ...rec });
+                saveLocalSnapshot();
+                renderSlots24H();
+                renderMyBookingsList();
+                renderLiveBookingsAdminTable();
+                renderTerminalBookingsTable();
+                renderFinancialSummary();
+            }
+
+            closeOfflineBookingModal();
+            e.target.reset();
+            showToast(`বুকিং #${code} যুক্ত হয়েছে!`);
+        };
+
+        window.renderArchiveByDate = function() {
+            const inp = document.getElementById('archive-date-input');
+            if (!inp) return;
+            if (!inp.value) inp.value = todayISO();
+            const dt = inp.value;
+
+            const dayB = state.bookings.filter(b => b.date === dt);
+            const dayE = state.expenses.filter(ex => ex.date === dt);
+
+            document.getElementById('arc-count').textContent = `${toBn(dayB.length)} টি`;
+            document.getElementById('arc-income').textContent = formatTk(dayB.reduce((s, b) => s + Number(b.totalAmount || 0), 0));
+            document.getElementById('arc-expense').textContent = formatTk(dayE.reduce((s, ex) => s + Number(ex.amount || 0), 0));
+
+            document.getElementById('arc-bookings-box').innerHTML = dayB.length === 0
+                ? `<p class="text-xs text-slate-400 text-center py-3">এই তারিখে কোনো বুকিং নেই।</p>`
+                : dayB.map(b => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                        <div>
+                            <strong class="text-slate-900">#${b.id} • ${b.customerName}</strong> (${b.customerPhone})
+                            <div class="text-slate-500 mt-0.5">${(b.slotLabels || []).join(', ')} • ${b.bookedByPartnerName || 'অনলাইন'}</div>
+                        </div>
+                        <span class="font-bold text-eco-700">${formatTk(b.totalAmount)}</span>
+                    </div>
+                `).join('');
+
+            document.getElementById('arc-expenses-box').innerHTML = dayE.map(ex => `
+                <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex justify-between items-center text-xs">
+                    <span class="text-rose-800">খরচ: ${ex.title}</span>
+                    <span class="font-bold text-rose-600">${formatTk(ex.amount)}</span>
+                </div>
+            `).join('');
+        };
+
+        // --- ALL 14 PARTNERS BIODATA (ADMIN + 13 SHAREHOLDERS) ---
+        window.handleAnyPartnerPhotoUpload = function(idx, e) {
+            if (!state.loggedAdminId) return;
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const scale = Math.min(1, 240 / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    state.partners[idx].photoUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    const prev = document.getElementById(`p-bio-img-${idx}`);
+                    if (prev) prev.src = state.partners[idx].photoUrl;
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveAll14PartnersBiodata = async function() {
+            if (!state.loggedAdminId) return;
+            state.partners.forEach((p, idx) => {
+                const nameEl = document.getElementById(`p-bio-name-${idx}`);
+                const phoneEl = document.getElementById(`p-bio-phone-${idx}`);
+                const addrEl = document.getElementById(`p-bio-addr-${idx}`);
+                const nomEl = document.getElementById(`p-bio-nom-${idx}`);
+                const nomRelEl = document.getElementById(`p-bio-nomrel-${idx}`);
+
+                if (nameEl && nameEl.value.trim()) p.name = nameEl.value.trim();
+                if (phoneEl) p.phone = phoneEl.value.trim();
+                if (addrEl) p.address = addrEl.value.trim();
+                if (nomEl) p.nomineeName = nomEl.value.trim();
+                if (nomRelEl) p.nomineeRelation = nomRelEl.value.trim();
+            });
+
+            await persistMasterState();
+            renderTerminalsControlGrid();
+            renderPartnersPrivateDirectory();
+            populateLowerExpensePartnerSelect();
+            syncSessionHeaderUI();
+            showToast('১৪ জন পার্টনার ও শেয়ারহোল্ডারের বায়োডাটা সেভ হয়েছে!');
+        };
+
+        function renderPartnersPrivateDirectory() {
+            const box = document.getElementById('partners-directory-grid');
+            if (!box) return;
+            box.innerHTML = state.partners.map((p, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <img id="p-bio-img-${idx}" src="${p.photoUrl || DEFAULT_PARTNER_AVATAR}" alt="${p.name}" class="w-11 h-11 rounded-xl object-cover border border-slate-300 bg-white shrink-0">
+                            <div>
+                                <span class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold">
+                                    #${toBn(p.slotNo)} ${p.role === 'super_admin' ? 'সুপার অ্যাডমিন' : 'শেয়ারহোল্ডার'}
+                                </span>
+                                <div class="font-bold text-slate-900 text-xs mt-0.5">${p.name}</div>
+                            </div>
+                        </div>
+                        <label class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-700 cursor-pointer hover:bg-slate-100">
+                            ছবি
+                            <input type="file" accept="image/*" onchange="handleAnyPartnerPhotoUpload(${idx}, event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">নাম</label>
+                            <input type="text" id="p-bio-name-${idx}" value="${p.name || ''}" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">মোবাইল / WhatsApp</label>
+                            <input type="tel" id="p-bio-phone-${idx}" value="${p.phone || ''}" placeholder="01XXXXXXXXX" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">ঠিকানা</label>
+                            <input type="text" id="p-bio-addr-${idx}" value="${p.address || ''}" placeholder="লামা, বান্দরবান" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">নমিনির নাম</label>
+                            <input type="text" id="p-bio-nom-${idx}" value="${p.nomineeName || ''}" placeholder="নমিনির নাম" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-600 mb-0.5">নমিনির সম্পর্ক ও মোবাইল</label>
+                        <input type="text" id="p-bio-nomrel-${idx}" value="${p.nomineeRelation || ''}" placeholder="যেমন: স্ত্রী / 01XXXXXXXXX" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.saveAdminCoreSettings = async function(e) {
+            e.preventDefault();
+            if (!state.loggedAdminId) return;
+
+            state.settings.dayRate = Number(document.getElementById('adm-inp-day').value);
+            state.settings.nightRate = Number(document.getElementById('adm-inp-night').value);
+            state.settings.location = document.getElementById('adm-inp-loc').value.trim();
+            state.settings.socialLinks = {
+                facebook: document.getElementById('adm-inp-fb').value.trim(),
+                instagram: document.getElementById('adm-inp-ig').value.trim(),
+                whatsapp: document.getElementById('adm-inp-wa').value.trim()
+            };
+
+            const p1 = document.getElementById('adm-inp-pin1').value.trim();
+            const p2 = document.getElementById('adm-inp-pin2').value.trim();
+            if (p1) state.settings.adminPin = p1;
+            if (p2) state.settings.shareholderPin = p2;
+
+            await persistMasterState();
+            applyAllBrandingAndSocials();
+            renderSlots24H();
+            renderTopSelectedSummary();
+            document.getElementById('adm-inp-pin1').value = '';
+            document.getElementById('adm-inp-pin2').value = '';
+            showToast('পরিবর্তন সংরক্ষিত হয়েছে!');
+        };
+
+        window.handleLogoOnlyUpload = function(e) {
+            if (!state.loggedAdminId) return;
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = async function() {
+                    const canvas = document.createElement('canvas');
+                    const scale = Math.min(1, 420 / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    state.settings.customLogoUrl = canvas.toDataURL('image/png');
+                    await persistMasterState();
+                    applyAllBrandingAndSocials();
+                    setupPWAManifest();
+                    showToast('লোগো আপডেট হয়েছে!');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.createCustomPublicSection = async function(e) {
+            e.preventDefault();
+            if (!state.loggedAdminId) return;
+            const title = document.getElementById('cust-sec-title').value.trim();
+            const body = document.getElementById('cust-sec-body').value.trim();
+            state.customSections.push({ id: 'sec-' + Date.now(), title, body });
+            await persistMasterState();
+            renderPublicCustomSections();
+            renderAdminCustomSectionsList();
+            e.target.reset();
+            showToast('নতুন অপশন যুক্ত হয়েছে!');
+        };
+
+        function renderAdminCustomSectionsList() {
+            const box = document.getElementById('admin-custom-sections-list');
+            if (!box) return;
+            box.innerHTML = state.customSections.map(sec => `
+                <div class="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between text-xs">
+                    <span class="font-bold text-slate-800">${sec.title}</span>
+                    <button type="button" onclick="removeCustomPublicSection('${sec.id}')" class="text-rose-600 font-bold cursor-pointer">মুছুন</button>
+                </div>
+            `).join('');
+        }
+
+        window.removeCustomPublicSection = async function(id) {
+            if (!state.loggedAdminId) return;
+            state.customSections = state.customSections.filter(s => s.id !== id);
+            await persistMasterState();
+            renderPublicCustomSections();
+            renderAdminCustomSectionsList();
+            showToast('অপশনটি মুছে ফেলা হয়েছে।', 'warn');
+        };
+
+        function renderBulkPartnerNamesEditor() {
+            const box = document.getElementById('bulk-partner-names-box');
+            if (!box) return;
+            box.innerHTML = state.partners.map((p, idx) => `
+                <div class="flex items-center gap-2">
+                    <span class="w-5 text-xs font-bold text-slate-600">${toBn(idx + 1)}.</span>
+                    <input type="text" id="bulk-pname-${idx}" value="${p.name}" class="w-full px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs">
+                </div>
+            `).join('');
+        }
+
+        window.saveBulkPartnerNames = async function() {
+            if (!state.loggedAdminId) return;
+            state.partners.forEach((p, idx) => {
+                const v = document.getElementById(`bulk-pname-${idx}`)?.value.trim();
+                if (v) p.name = v;
+            });
+            await persistMasterState();
+            renderTerminalsControlGrid();
+            renderPartnersPrivateDirectory();
+            syncSessionHeaderUI();
+            showToast('১৪ জন পার্টনারের নাম অটো সিঙ্ক হয়েছে!');
+        };
+
+        // --- 11. DRIVE/FOLDER PERMISSION BACKUP & NON-DESTRUCTIVE MERGE RESTORE ---
+        window.downloadFullDataBackup = async function() {
+            const fileName = `brothers-eco-turf-backup-${todayISO()}.json`;
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                brand: 'BROTHERS ECO TURF',
+                version: '5.0-master-terminal',
+                settings: state.settings,
+                partners: state.partners,
+                terminals: state.terminals,
+                customSections: state.customSections,
+                bookings: state.bookings,
+                expenses: state.expenses,
+                gallery: state.gallery
+            };
+            const jsonString = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const statusEl = document.getElementById('backup-save-status');
+
+            if (typeof window.showSaveFilePicker === 'function') {
+                try {
+                    const handle = await window.showSaveFilePicker({
+                        suggestedName: fileName,
+                        types: [{
+                            description: 'BROTHERS ECO TURF Backup (JSON)',
+                            accept: { 'application/json': ['.json'] }
+                        }]
+                    });
+                    const writable = await handle.createWritable();
+                    await writable.write(blob);
+                    await writable.close();
+                    if (statusEl) statusEl.textContent = `✓ আপনার নির্বাচিত ফোল্ডারে "${fileName}" সফলভাবে সেভ হয়েছে।`;
+                    showToast('নির্বাচিত ড্রাইভ/ফোল্ডারে ব্যাকআপ সেভ হয়েছে!');
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') {
+                        showToast('সেভ বাতিল করা হয়েছে।', 'warn');
+                        return;
+                    }
+                }
+            }
+
+            const fileObj = new File([blob], fileName, { type: 'application/json' });
+            if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+                try {
+                    await navigator.share({
+                        title: 'BROTHERS ECO TURF Backup',
+                        text: 'আপনার পছন্দের ড্রাইভ বা ফোল্ডারে ব্যাকআপ ফাইলটি সংরক্ষণ করুন।',
+                        files: [fileObj]
+                    });
+                    if (statusEl) statusEl.textContent = `✓ শেয়ার/ড্রাইভ মেনুর মাধ্যমে "${fileName}" সংরক্ষিত হয়েছে।`;
+                    showToast('ব্যাকআপ ফাইল সংরক্ষণ সম্পন্ন!');
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = fileName;
+            a.click();
+            if (statusEl) statusEl.textContent = `✓ ফাইল "${fileName}" ডাউনলোড ফোল্ডারে (Downloads) সংরক্ষিত হয়েছে।`;
+            showToast('ব্যাকআপ ডাউনলোড হয়েছে!');
+        };
+
+        window.restoreDataFromBackup = function(e) {
+            if (!state.loggedAdminId) return;
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(ev) {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+
+                    if (parsed.settings) {
+                        state.settings = { ...state.settings, ...parsed.settings };
+                    }
+
+                    if (Array.isArray(parsed.partners) && parsed.partners.length === 14) {
+                        state.partners = parsed.partners.map((bp, i) => ({
+                            ...state.partners[i],
+                            ...bp
+                        }));
+                    }
+
+                    if (Array.isArray(parsed.terminals) && parsed.terminals.length) {
+                        const existingMap = new Map(state.terminals.map(t => [t.id, t]));
+                        parsed.terminals.forEach(bt => {
+                            if (!existingMap.has(bt.id)) {
+                                existingMap.set(bt.id, bt);
+                            }
+                        });
+                        state.terminals = Array.from(existingMap.values());
+                    }
+
+                    if (Array.isArray(parsed.customSections)) {
+                        const secMap = new Map(state.customSections.map(s => [s.id, s]));
+                        parsed.customSections.forEach(bs => secMap.set(bs.id, bs));
+                        state.customSections = Array.from(secMap.values());
+                    }
+
+                    let restoredBookingsCount = 0;
+                    if (Array.isArray(parsed.bookings)) {
+                        const existingIds = new Set(state.bookings.map(b => b.id));
+                        for (const bb of parsed.bookings) {
+                            if (bb && bb.id && !existingIds.has(bb.id)) {
+                                if (db && state.user) {
+                                    const { docId, ...cleanRec } = bb;
+                                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'turf_bookings'), cleanRec);
+                                } else {
+                                    state.bookings.push(bb);
+                                }
+                                existingIds.add(bb.id);
+                                restoredBookingsCount++;
+                            }
+                        }
+                    }
+
+                    let restoredExpensesCount = 0;
+                    if (Array.isArray(parsed.expenses)) {
+                        const existingExpKeys = new Set(state.expenses.map(ex => `${ex.date}_${ex.title}_${ex.amount}`));
+                        for (const be of parsed.expenses) {
+                            const key = `${be.date}_${be.title}_${be.amount}`;
+                            if (!existingExpKeys.has(key)) {
+                                if (db && state.user) {
+                                    const { docId, ...cleanExp } = be;
+                                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'turf_expenses'), cleanExp);
+                                } else {
+                                    state.expenses.push(be);
+                                }
+                                existingExpKeys.add(key);
+                                restoredExpensesCount++;
+                            }
+                        }
+                    }
+
+                    await persistMasterState();
+                    applyAllBrandingAndSocials();
+                    renderPublicCustomSections();
+                    renderTerminalsControlGrid();
+                    renderSlots24H();
+                    renderMyBookingsList();
+                    renderLiveBookingsAdminTable();
+                    renderTerminalBookingsTable();
+                    renderLowerExpensesFeed();
+                    renderFinancialSummary();
+                    syncSessionHeaderUI();
+
+                    const restoreStatus = document.getElementById('backup-restore-status');
+                    if (restoreStatus) {
+                        restoreStatus.textContent = `✓ মার্জ রিস্টোর সম্পন্ন! (${toBn(restoredBookingsCount)}টি বুকিং ও ${toBn(restoredExpensesCount)}টি খরচ যুক্ত হয়েছে; চলমান অনলাইন বুকিং ও টার্মিনাল অ্যাক্সেস অক্ষত আছে।)`;
+                    }
+                    showToast('নিরাপদ মার্জ রিস্টোর সম্পন্ন হয়েছে!');
+                } catch (err) {
+                    showToast('সঠিক ব্যাকআপ ফাইল দিন।', 'error');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        };
+
+        // --- 12. PWA ICON WITH "BROTHERS ECO TURF" LABEL & SHARE LINKS ---
+        let deferredPrompt = null;
+
+        function generateBrandedAppIconDataUrl() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 512, 512);
+
+            ctx.strokeStyle = '#15803d';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(14, 14, 484, 484);
+
+            // Emblem artwork on top portion
+            ctx.save();
+            ctx.translate(256, 200);
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath();
+            ctx.arc(0, 0, 122, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(0, -18, 40, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#14532d';
+            ctx.font = '900 94px Poppins, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('B', 0, 22);
+            ctx.restore();
+
+            // Brand text banner at bottom of icon
+            ctx.fillStyle = '#14532d';
+            ctx.fillRect(14, 408, 484, 90);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 31px Poppins, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('BROTHERS ECO TURF', 256, 453);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function setupPWAManifest() {
+            const brandedIconUrl = state.settings.customLogoUrl || generateBrandedAppIconDataUrl();
+            const startUrl = state.isCustomerOnlyMode ? getCustomerBookingLink() : `${getBaseAppUrl()}#book-now`;
+            const manifest = {
+                name: "BROTHERS ECO TURF",
+                short_name: "BROTHERS ECO TURF",
+                start_url: startUrl,
+                display: "standalone",
+                background_color: "#f8fafc",
+                theme_color: "#15803d",
+                icons: [
+                    {
+                        src: brandedIconUrl,
+                        sizes: "512x512",
+                        type: "image/png",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            document.getElementById('pwa-manifest-link').href = URL.createObjectURL(blob);
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                document.getElementById('pwa-install-btn')?.classList.remove('hidden');
+            });
+        }
+
+        window.openShareModal = function() {
+            document.getElementById('app-share-url').value = getCustomerBookingLink();
+            document.getElementById('terminal-share-url').value = getTerminalLink();
+            document.getElementById('share-install-modal').classList.remove('hidden');
+            document.getElementById('share-install-modal').classList.add('flex');
+        };
+        window.closeShareModal = function() {
+            document.getElementById('share-install-modal').classList.add('hidden');
+            document.getElementById('share-install-modal').classList.remove('flex');
+        };
+        window.copyShareUrl = function() {
+            const inp = document.getElementById('app-share-url');
+            inp.select();
+            document.execCommand('copy');
+            showToast('কাস্টমার বুকিং লিংক কপি হয়েছে!');
+        };
+        window.copyTerminalShareUrl = function() {
+            const inp = document.getElementById('terminal-share-url');
+            inp.select();
+            document.execCommand('copy');
+            showToast('টার্মিনাল লিংক কপি হয়েছে!');
+        };
+        window.runNativePWAInstall = async function() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+        };
+
+        function renderImmediateUI() {
+            loadLocalSnapshot();
+            if (!state.gallery.length) state.gallery = getDefaultGalleryList();
+            applyAllBrandingAndSocials();
+            renderDateSelectorStrip();
+            renderSlots24H();
+            renderTopSelectedSummary();
+            updateBookingValidationGate();
+            renderPublicCustomSections();
+            renderMyBookingsList();
+            renderPublicGallery();
+            populateLowerExpensePartnerSelect();
+            renderLowerExpensesFeed();
+            renderFinancialSummary();
+            syncSessionHeaderUI();
+            applyCustomerModeRestrictions();
+        }
+
+        setupPWAManifest();
+        renderImmediateUI();
+        if (!state.isCustomerOnlyMode && window.location.hash === '#book-now') {
+            switchMainTab('book');
+        }
+        initCloudEngine();
+    </script>
+</body>
+</html>
